@@ -10,11 +10,11 @@ A persistent agent is an LLM you talk to. It lives on a computer that keeps runn
 
 ## A chat that hides the harness
 
-It's an LLM you chat with. That sounds too small, and it's actually the interesting part. The idea is that you interact by talking.
+Let's start with a simple definition. It's an LLM that you chat with. If that sounds too small, perhaps it's also the interesting part of the definition: you interact with a personal agent just like you're chatting with a human.
 
 A coding harness like pi puts the model picker and the other settings in front of you. T3 Code does the same kind of thing. So does Cursor when you configure everything by hand. Those surfaces are honest about the machinery, and they also make you operate the machinery.
 
-Once you hide the harness, you see a chat window and talk to a bot. You start chatting as if you were talking with another human. The cost of that choice is that Grok Bot picks the model for you. It uses Cursor / Grok Bot credits and chooses, including which model a Cursor cloud agent should use. The gain is that the conversation can be the interface, from a phone and out loud.
+Once you hide the harness, you see a chat window and talk to a bot. The cost of that choice is that Grok Bot picks the model for you. It uses Cursor / Grok Bot credits and chooses, including which model a Cursor cloud agent should use. The gain is that the conversation can be the interface, from a phone and out loud.
 
 Why hide it? Persistence lives in everything that remains after you close the chat: the computer, the connections, the standing jobs. Once those are in place, talking is enough.
 
