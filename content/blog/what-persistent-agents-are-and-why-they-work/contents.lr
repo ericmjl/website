@@ -6,7 +6,7 @@ body:
 
 Personal agents are the rage nowadays, and I want to demystify what they are and why they work.
 
-A persistent agent is an LLM you talk to. It lives on a computer that keeps running, and it's connected to the services where your life already happens. I've been using Grok Bot, and next to it I run T3 Code plus pi on a MacBook Air.
+A persistent agent is an LLM you talk to. It lives on a computer that keeps running, and it's connected to the services where your life already happens. I've been using Grok Bot, and next to it I run T3 Code plus pi, a coding harness, on a MacBook Air.
 
 ## A chat that hides the harness
 
@@ -18,55 +18,55 @@ Once the harness is hidden, all you see is a chat window, and you start talking 
 
 ## A computer that keeps running
 
-A chat session on your laptop dies when the laptop sleeps. A persistent agent lives on another computer, "the cloud," meaning a machine that keeps running while you're away. In Grok Bot that machine is a fully fledged desktop in the background. You can take control of it from your phone, paste into it from your own machine, and leave your laptop off.
+Those remaining pieces start with the computer. A chat session on your laptop dies when the laptop sleeps. A persistent agent lives on another computer, "the cloud," meaning a machine that keeps running while you're away. In Grok Bot that machine is a fully fledged desktop in the background. You can take control of it from your phone, paste into it from your own machine, and leave your laptop off.
 
 Memory is the agent still knowing a rule tomorrow. The computer is the agent still doing work tomorrow. You can pick the work up on your phone, get a notification on your watch, and fire and forget until your brain is in the right state. When your brain still needs time, the discipline is leaving the notification alone.
 
-The self-hosted version of the same idea is a machine you own that has to stay on. In my setup that machine is a MacBook Air running pi with GLM-5.3 Flash, now GLM 5.4, meshed to a phone and a MacBook Pro via T3 Connect, with [cua](https://github.com/trycua/cua) so the agent can control the Air. The agent still has a computer. You just have to keep it reachable.
+The self-hosted version of the same idea is a machine you own that has to stay on. In my setup that machine is a MacBook Air running pi with GLM-5.3 Flash, now GLM 5.4, meshed to a phone and a MacBook Pro via T3 Connect, which links those devices, with [cua](https://github.com/trycua/cua) so the agent can control the Air's screen. The agent still has a computer; you just have to keep it reachable.
 
-Cross-device resume works because the work lives on a machine that keeps running. The phone is a window onto work that is happening somewhere else. Screenshots coming back to the client are how you verify that work from wherever you are. Both the managed desktop and the self-hosted Air can do that. Isolation is the difference. Grok Bot's computer is managed and separate from yours. The Air is yours, and it has to stay powered on.
+You can resume on another device because the work lives on a machine that keeps running. The phone is a window onto work that is happening somewhere else. Screenshots coming back to the client are how you verify that work from wherever you are. Both the managed desktop and the self-hosted Air can do that. Isolation is the difference: Grok Bot's computer is managed and separate from yours, while the Air is yours and has to stay powered on.
 
 ## Connections as the multiplier
 
-Talking to an LLM is cheap. Getting anything done takes an agent that can act in the systems where your life already happens. A persistent agent is most productive when it's fully connected to other services, the way OpenClaw worked. The empty chat only pays off if you start with one small task and the connections are already there to carry it out.
+The computer keeps the work running. Talking to an LLM is cheap, but getting anything done still takes an agent that can act in the systems where your life already happens. A persistent agent is most productive when it's fully connected to other services, the way OpenClaw worked: an agent plugged into lots of them. The empty chat only pays off if you start with one small task and the connections are already there to carry it out.
 
-Each connection is a new verb for the chat. A photo becomes a calendar invite because Calendar is connected. An email becomes a draft because Gmail is connected. Coding work leaves the chat because Cursor is connected. In my setup that meant asking Grok Bot to wire up services until I had about twenty-five of them. The ones I can name off the top include Google Calendar, Convex, Stripe, Notion, Calendly, Google Docs, Google Sheets, Google Slides, Buffer, Mercury, Cloudflare, Resend, Vercel, GitHub, Gmail, and 1Password.
+Each connection is a new verb for the chat: a photo becomes a calendar invite because Calendar is connected, an email becomes a draft because Gmail is connected, and coding work leaves the chat because Cursor is connected. In my setup that meant asking Grok Bot to wire up services until I had about twenty-five of them. The ones I can name off the top include Google Calendar, Convex, Stripe, Notion, Calendly, Google Docs, Google Sheets, Google Slides, Buffer, Mercury, Cloudflare, Resend, Vercel, GitHub, Gmail, and 1Password.
 
-Those connections are also where the security questions live. A managed agent can pass a password through without storing it, via a secure form or a 1Password plugin that asks 1Password to fill the page. That supports short-lived auth: you approve, 1Password fills the page, and the password stays in 1Password. A self-hosted agent on a laptop is different. The 1Password CLI needs Touch ID on the Air or the Pro, and Touch ID stays on those machines. So the self-hosted path pushes you toward long-lived auth, the gh CLI, the gcloud CLI, credentials that survive a phone session. I didn't expect that running it yourself would train the weaker habit.
+Those connections are also where the security questions live. A managed agent can pass a password through without storing it, via a secure form or a 1Password plugin that asks 1Password to fill the page. That supports short-lived auth: you approve, 1Password fills the page, and the password stays in 1Password. A self-hosted agent on a laptop is different, because the 1Password CLI needs Touch ID on the Air or the Pro, and Touch ID stays on those machines. So the self-hosted path pushes you toward long-lived auth, the gh CLI, the gcloud CLI, credentials that survive a phone session, and I didn't expect that running it yourself would train the weaker habit.
 
-Trusting a company with your data is still naive. The useful question is which setup lets you keep auth short-lived while still acting from a phone.
+Trusting a company with your data is still naive, so the useful question is which setup lets you keep auth short-lived while still acting from a phone.
 
-How you attach those services is part of the same tradeoff. Grok Bot's connectors are one-click, like ChatGPT desktop app plugins. T3 Code relies on hand-configuring MCPs and CLIs, or asking agents to configure pi for you. You own that surface either way. T3 Code makes you operate it.
+How you attach those services is part of the same tradeoff. Grok Bot's connectors are one-click, like ChatGPT desktop app plugins. T3 Code relies on hand-configuring MCP servers, the plugins that connect an agent to tools, and CLIs, or asking agents to configure pi for you. You own that surface either way, and T3 Code makes you operate it.
 
 ## What this makes possible
 
 Once you have a chat, a computer that keeps running, and connections, the work ranges from mundane to technical. You say what you want, the agent acts in a connected system, and you check the result later.
 
-Reservations and calendar sit at the mundane end. A photo of something you need to remember, sent with "Make a calendar invite for me," only works because Calendar is connected. Restaurant reservations and kids' activities reservations are the same pattern. They're small and boring, and easy to drop if a human has to do them.
+Reservations and calendar sit at the mundane end. A photo of something you need to remember, sent with "Make a calendar invite for me," is the same pattern as restaurant reservations and kids' activities reservations. They're small and boring, and easy to drop if a human has to do them.
 
-Ongoing concerns come next. One bot per thing you need to keep track of, plus a dumping-ground bot, a chief of staff, for everything else. A specialized email bot can check mail on a schedule, draft replies, and learn from your edits. In my setup it uses Hey's bubbling feature and still runs at noon. I wanted a buffer, because there's too much to triage by hand. A repair bot can hold a two-business-day follow-up for Lectric. The lifespan of that bot can match the lifespan of the concern. Bots can consult each other. When a chief of staff needs something from the email world, it can go to the email bot. Open-source work can be one bot per project, dispatching Cursor agents for pull requests, including when your laptop is off.
+Ongoing concerns come next. One bot per thing you need to keep track of, plus a dumping-ground bot, a chief of staff, for everything else. A specialized email bot can check mail on a schedule, draft replies, and learn from your edits. In my setup it uses the bubbling feature in Hey, an email app, and still runs at noon. I wanted a buffer, because there's too much to triage by hand. A repair bot can hold a two-business-day follow-up for Lectric. You can keep that bot around for as long as the concern lasts. Bots can consult each other: when a chief of staff needs something from the email world, it can go to the email bot. Open-source work can be one bot per project, dispatching Cursor agents for pull requests, including when your laptop is off.
 
-Building software from the phone is the technical end. You keep a bot for the app and send the coding out to cloud agents, because coding inside the managed agent burns its allowance quickly. In my setup that app is an expenses tool on Vercel, Convex, Modal, and Resend, with email-in and model-based parsing. The proof comes back as a screenshot, or a link. If something is off, you say what to change and the work keeps going in the background.
+Building software from the phone is the technical end. You keep a bot for the app and send the coding out to cloud agents, because coding inside the managed agent burns its allowance quickly. In my setup that app is an expenses tool on Vercel, Convex, Modal, and Resend, with email-in and a model that parses the mail. The proof comes back as a screenshot, or a link. If something is off, you say what to change and the work keeps going in the background.
 
-Hands-free voice is the same agent, used out loud. A chef bot that remembers a dud recipe is memory across conversations. Five- and ten-minute calls while cooking, biking, or scootering are the chat happening while the computer and the tools keep working.
+Hands-free voice is the same agent, used out loud. A chef bot that remembers a dud recipe is memory across conversations, and five- and ten-minute calls while cooking, biking, or scootering are that chat happening while the computer and the tools keep working.
 
 You know persistence because you come back later and the bot still has the job.
 
 ## Managed versus self-hosted
 
-The choices that matter are where the computer lives, who picks the model, how you attach services, and what that does to auth and cost.
+The remaining choices are where the computer lives, who picks the model, how you attach services, and what that does to auth and cost.
 
-A managed persistent agent, Grok Bot, gives you an isolated cloud computer, one-click connectors, and a chat that works from your phone with your laptop off. The product picks the model. You pay in Cursor / Grok Bot credits. In three days I burned through thirty percent of those credits on a sixty-dollar-a-month plan. That used to be a comfortable place to sit, and at that burn rate the plan gets tight fast.
+A managed persistent agent, Grok Bot, gives you that isolated cloud computer, the one-click connectors, and a chat that works from your phone with your laptop off. You pay in Cursor / Grok Bot credits. In three days I burned through thirty percent of those credits on a sixty-dollar-a-month plan. That used to be a comfortable place to sit, and at that burn rate the plan gets tight fast.
 
-On the other side, T3 Code plus pi on a MacBook Air gives you model choice and a computer you own. The Air has to stay on. Connectors are MCPs and CLIs you configure. Auth tends toward long-lived tokens because Touch ID stays on the laptop. Both setups can ship screenshots back to the client, which is what makes remote coding and verification work. Both can span devices. The isolation is what you give up: the Air is your machine.
+On the other side, T3 Code plus pi on a MacBook Air gives you model choice and a computer you own. The Air still has to stay on. Connectors are still MCP servers and CLIs you configure. Auth stays long-lived because Touch ID stays on the laptop. Both setups can ship screenshots back to the client, which is what makes remote coding and verification work, and both can span devices. The isolation is what you give up: the Air is your machine.
 
 You can run both. If the managed agent can reach machines you already own, it can orchestrate local LLMs and save its own credits for the work that needs them. That's a connection problem: a computer that keeps running, plus a path onto the rest of your network.
 
-With a Tailscale connector, Grok Bot could see a MacBook Air on the tailnet and drive a pi agent via T3 Code. I had a practical reason: with complaints about SpaceX AI throttling users massively, I wanted another source of tokens.
+With a Tailscale connector, which puts your machines on a private mesh network called a tailnet, Grok Bot could see a MacBook Air on that network and drive a pi agent via T3 Code. I had a practical reason: with complaints about SpaceX AI throttling users massively, I wanted another source of tokens.
 
-Here is the same pattern on an NVIDIA GB10. Send Grok Bot Thinking Machines' [Inkling 2 Mini announcement](https://thinkingmachines.ai/news/inkling-2-mini/) and ask it to get the model running. It served Inkling in Docker on SGLang, an open-source LLM serving engine like vLLM, with an OpenAI-compatible API, and switched an hourly knowledge-graph job from gemma4 on Ollama to Inkling. The first test run went badly. It took 37 minutes instead of the usual three or so, and Inkling reformatted about 90 notes beyond its instructions. Adding guardrails fixed the hourly runs. The job publishes a Quartz site to GitHub Pages; Inkling restyled it with a theme it called "Bench Notes".
+Here is the same pattern on an NVIDIA GB10. Send Grok Bot Thinking Machines' [Inkling 2 Mini announcement](https://thinkingmachines.ai/news/inkling-2-mini/) and ask it to get that local model running. It served Inkling in Docker on SGLang, an open-source LLM serving engine like vLLM, with an OpenAI-compatible API, and switched an hourly job that builds a knowledge graph from gemma4 on Ollama, a local model runner, to Inkling. The first test run went badly: it took 37 minutes instead of the usual three or so, and Inkling reformatted about 90 notes beyond its instructions. Adding guardrails fixed the hourly runs. The job publishes a Quartz site to GitHub Pages, a notes-to-website setup; Inkling restyled it with a theme it called "Bench Notes".
 
-Once those connections are in place, a managed agent can treat other machines as token sources. You still talk to it. Connection is what multiplies the work, including running models on hardware you already paid for.
+Once those connections are in place, a managed agent can treat other machines as token sources. You still talk to it, and connection is what multiplies the work, including running models on hardware you already paid for.
 ---
 pub_date: 2026-11-13
 ---
