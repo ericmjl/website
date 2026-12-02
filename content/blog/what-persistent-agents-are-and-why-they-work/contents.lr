@@ -94,18 +94,18 @@ twitter_handle: ericmjl
 ---
 summary:
 
-A persistent agent is not a chat session. It is an LLM you talk to, living on a computer that keeps running, and it is most useful once it is connected to the rest of your life. This post is about why that object is shaped that way: why the harness gets hidden, why the computer cannot be the device in your hand, and why connections multiply what talking can do, including the security tradeoff between short-lived and long-lived auth. I contrast a managed agent (Grok Bot) with a self-hosted one (T3 Code and pi), and why a managed agent can orchestrate local models on other machines. What has to persist for talking to be enough?
+In this post, I demystify persistent agents: LLMs in always-available chat harnesses, connected to services, acting on our behalf with our permission. I share how I use Grok Bot and a self-hosted T3 Code and pi setup for everything from restaurant bookings and calendar management to building entire apps from my phone, and how I combine managed and self-hosted setups via Tailscale. What could you offload to a persistent agent today?
 
 ---
 tags:
 
-grokbot
 agents
-cursor
-automation
-productivity
-chatbots
-workflows
-email
 ai
-personal bots
+llm
+automation
+chat
+mcp
+hosting
+agentic
+persistent agents
+grok bot
