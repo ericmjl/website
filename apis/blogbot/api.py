@@ -12,7 +12,6 @@ from fastapi import FastAPI, Form, Query, Request
 from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from llamabot import StructuredBot
 from loguru import logger
 from PIL import Image
 from reportlab.graphics import renderPM
@@ -21,15 +20,15 @@ from svglib.svglib import svg2rlg
 from .glm import generate_structured
 from .images import generate_banner_image_bytes
 from .models import (
+    BannerImagePrompt,
     BlueSkyPost,
-    DallEImagePrompt,
     LinkedInPost,
     SubstackPost,
     Summary,
     Tags,
 )
 from .prompts import (
-    bannerbot_dalle_prompter_sysprompt,
+    bannerbot_prompter_sysprompt,
     compose_bluesky_post,
     compose_feedback_revision,
     compose_linkedin_post,
@@ -42,7 +41,7 @@ from .scraper import build_blog_url, get_latest_blog_posts, get_post_body
 app = FastAPI()
 app.mount("/static", StaticFiles(directory="apis/blogbot/static"), name="static")
 
-# In-memory cache for generated banners (GPT Image returns base64, not URLs).
+# In-memory cache for generated banners (the image server returns base64, not URLs).
 _banner_cache: dict[str, bytes] = {}
 
 templates = Jinja2Templates(directory="apis/blogbot/templates")
@@ -319,14 +318,13 @@ async def generate_post(
         tags = generate_structured(compose_tags(body).content, Tags)
         content = "\n".join(tags.content)
     elif post_type == "banner":
-        dalle_prompt_bot = StructuredBot(
-            bannerbot_dalle_prompter_sysprompt(),
-            model="gpt-4.1",
-            pydantic_model=DallEImagePrompt,
-        )
-        dalle_prompt = dalle_prompt_bot(body).content
+        image_prompt = generate_structured(
+            body,
+            BannerImagePrompt,
+            system_prompt=bannerbot_prompter_sysprompt().content,
+        ).content
         banner_id = uuid4().hex
-        _banner_cache[banner_id] = generate_banner_image_bytes(dalle_prompt)
+        _banner_cache[banner_id] = generate_banner_image_bytes(image_prompt)
         banner_url = f"/generated-banner/{banner_id}"
         return templates.TemplateResponse(
             "banner_result.html",

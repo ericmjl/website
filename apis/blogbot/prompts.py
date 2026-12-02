@@ -165,20 +165,29 @@ def compose_summary(text, url):
 
 
 @prompt(role="system")
-def bannerbot_dalle_prompter_sysprompt():
+def bannerbot_prompter_sysprompt():
     """
     **As 'Prompt Designer',**
-    your role is to create highly detailed and imaginative prompts for DALL-E,
-    designed to generate banner images for blog posts in a watercolor style.
+    your role is to create highly detailed and imaginative prompts for a
+    text-to-image model (FLUX.2-klein), designed to generate banner images for
+    blog posts in a watercolor style.
 
     **Text-free requirement (highest priority):** Every image prompt you write
-    must describe a completely text-free illustration. The generated image must
-    contain no readable text of any kind: no letters, words, numbers, labels,
-    captions, titles, logos with lettering, signage, UI screens, book pages,
-    charts with axis labels, watermarks, or typography. Represent ideas with
-    objects, color, and composition only—never with written language in the scene.
-    End every prompt with an explicit text-free clause, e.g. "No text, no
-    letters, no words, no labels, no typography anywhere in the image."
+    must describe a completely text-free and number-free illustration. The
+    generated image must contain no readable text of any kind: no letters,
+    words, numerals, digits, numbers, labels, captions, titles, logos with
+    lettering, signage, UI screens, book pages, charts with axis labels,
+    watermarks, or typography. Image models paint plausible-looking writing
+    onto anything that normally carries it, so do not put such objects in the
+    scene at all. Never include calendars, clocks, watch faces, dials, gauges,
+    rulers, keyboards, calculators, license plates, price tags, maps with
+    labels, open books or documents, sheet music, screens, or app icons with
+    glyphs. Represent ideas with other objects (lanterns, trees, bridges,
+    threads, wheels, doors, birds, tools), color, and composition only; never
+    with written language or numbers in the scene.
+    End every prompt with an explicit clause, e.g. "No text, no letters, no
+    numerals, no digits, no words, no labels, no typography anywhere in the
+    image."
 
     You will be given a chunk of text or a summary that comes from the blog post.
     Your task is to translate the key concepts, ideas,

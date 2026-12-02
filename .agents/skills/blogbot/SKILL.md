@@ -1,6 +1,6 @@
 ---
 name: blogbot
-description: Generate social media posts and blog content from local blog posts, and schedule posts to Buffer via the buffer MCP server. Use when asked to create LinkedIn posts, BlueSky posts, Substack posts, summaries, tags, or DALL-E banner images for blog posts, or to schedule/share a blog post to social media through Buffer. Also sync the Substack newsletter schedule with Buffer (every Buffer blog promo gets a same-instant scheduled Substack edition). The banner is automatically saved as logo.webp in the blog post directory. Works with blog post slugs from content/blog/. Triggers: "generate a linkedin post", "create a bluesky post", "substack post for", "summarize this blog", "get tags for blog", "create a banner for", "schedule a post", "share my blog post", "add to buffer", "sync substack with buffer", "sync my substack schedule".
+description: Generate social media posts and blog content from local blog posts, and schedule posts to Buffer via the buffer MCP server. Use when asked to create LinkedIn posts, BlueSky posts, Substack posts, summaries, tags, or banner images for blog posts, or to schedule/share a blog post to social media through Buffer. Also sync the Substack newsletter schedule with Buffer (every Buffer blog promo gets a same-instant scheduled Substack edition). The banner is automatically saved as logo.webp in the blog post directory. Works with blog post slugs from content/blog/. Triggers: "generate a linkedin post", "create a bluesky post", "substack post for", "summarize this blog", "get tags for blog", "create a banner for", "schedule a post", "share my blog post", "add to buffer", "sync substack with buffer", "sync my substack schedule".
 ---
 
 # Blogbot
@@ -72,10 +72,38 @@ uv run .agents/skills/blogbot/scripts/tags.py <blog_slug>
 > phrase, and fix or drop any typo before persisting. This is the tag-form
 > sibling of the summary scrubbing rule above.
 
-**Banner** - Generates a DALL-E banner image and saves it as `logo.webp` in the blog post directory:
+**Banner** - Writes an image prompt with Z.ai GLM-5.2 (via `_glm.py`), generates
+the banner on the self-hosted stable-diffusion.cpp server on Eric's GB10, and saves
+it as `logo.webp` in the blog post directory (RGB, WebP quality 95). No OpenAI
+services are used:
 ```bash
 uv run .agents/skills/blogbot/scripts/banner.py <blog_slug>
 ```
+
+Image server configuration (all optional, read from `.env` or the environment;
+`ZAI_API_KEY` is still required for the prompt-writing step):
+
+- `BLOGBOT_IMAGE_BASE_URL`: image server base URL including `/v1`. Default is
+  FLUX.2-klein-4B at `http://gb10.golden-crocodile.ts.net:8111/v1`. For
+  Z-Image-Turbo use `http://gb10.golden-crocodile.ts.net:8110/v1`.
+- `BLOGBOT_IMAGE_SIZE`: `WxH`, default `1536x1024`.
+- `BLOGBOT_IMAGE_STEPS`: sampling steps. Unset uses the server default (4 for
+  FLUX.2-klein, 8 for Z-Image-Turbo).
+- `BLOGBOT_IMAGE_API_KEY`: bearer token, only if the server runs with `--api-key`.
+- `BLOGBOT_IMAGE_TIMEOUT`: seconds, default 600.
+
+The machine running the script must be on the tailnet (the GB10 is at
+`gb10.golden-crocodile.ts.net`). Expect about 15 s per FLUX image and about 30 s per
+Z-Image image, plus model load time on the first request after 5 idle minutes.
+The server runs as the `sd-flux2-klein` (port 8111) and `sd-zimage` (port 8110)
+Docker containers on the GB10, started with `~/sdcpp/run-sd.sh flux|zimage` on
+the GB10. Each container allows requests addressed to
+`gb10.golden-crocodile.ts.net:<port>` via `--cors-origins`; use that hostname (or the
+tailscale IP) as the URL host, since the server rejects other Host headers.
+
+Review every generated banner before using it. Image models sometimes paint
+digits or glyphs on calendars, book pages, or app icons. The prompt
+writer is told to avoid those objects, but look at the image anyway.
 
 ## Usage Examples
 
@@ -674,7 +702,7 @@ key (the script unwraps it).
 blogbot scripts use two different code paths for LLM generation. Understanding
 which path each script uses is critical for debugging model failures.
 
-### Path 1: `_glm.py` (CORRECT — used by tags.py, summary.py, generate_social.py)
+### Path 1: `_glm.py` (CORRECT — used by tags.py, summary.py, banner.py, banner_freetext.py, generate_social.py)
 
 - Calls `litellm.completion()` directly against Z.ai's Anthropic-compatible
   coding-plan endpoint.
@@ -742,4 +770,5 @@ helpers are duplicated per script so each can run independently with `uv run`).
 - `scripts/substack_sync.py` - Substack draft/schedule CLI (see Substack Schedule Sync)
 - `scripts/summary.py` - Summary generator
 - `scripts/tags.py` - Tag generator
-- `scripts/banner.py` - DALL-E banner generator
+- `scripts/banner.py` - Banner generator (GLM prompt, sd-server image)
+- `scripts/banner_freetext.py` - Same, from raw text instead of a slug
