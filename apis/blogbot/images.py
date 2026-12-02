@@ -1,44 +1,78 @@
-"""Generate blog banner images via the OpenAI Images API."""
+"""Generate blog banner images from a self-hosted stable-diffusion.cpp server.
+
+Banners come from ``sd-server`` (stable-diffusion.cpp) on the GB10, reached over
+Tailscale through its OpenAI-shaped ``POST /v1/images/generations`` endpoint.
+FLUX.2-klein-4B is the default model; Z-Image-Turbo runs on a second port.
+
+Configuration (environment variables):
+
+``BLOGBOT_IMAGE_BASE_URL``
+    Base URL of the image server, including ``/v1``. Defaults to FLUX.2-klein
+    at ``http://gb10.golden-crocodile.ts.net:8111/v1``. For Z-Image-Turbo use
+    ``http://gb10.golden-crocodile.ts.net:8110/v1``.
+``BLOGBOT_IMAGE_SIZE``
+    ``WIDTHxHEIGHT`` to request. Defaults to ``1536x1024``.
+``BLOGBOT_IMAGE_STEPS``
+    Optional sampling-step override. Unset uses the server's own default
+    (4 for FLUX.2-klein, 8 for Z-Image-Turbo).
+``BLOGBOT_IMAGE_API_KEY``
+    Optional bearer token, if the server was started with ``--api-key``.
+``BLOGBOT_IMAGE_TIMEOUT``
+    Request timeout in seconds. Defaults to 600; the first request after the
+    server's idle timeout also pays the model load time.
+"""
 
 import base64
+import json
+import os
 
 import requests
-from openai import OpenAI
 
-BANNER_MODEL = "gpt-image-2"
-BANNER_SIZE = "1536x1024"
-BANNER_QUALITY = "medium"
+DEFAULT_IMAGE_BASE_URL = "http://gb10.golden-crocodile.ts.net:8111/v1"
+DEFAULT_IMAGE_SIZE = "1536x1024"
 
 TEXT_FREE_SUFFIX = (
-    " No text, no letters, no words, no numbers, no labels, no captions, "
-    "no signage, no typography, no watermarks anywhere in the image."
+    " Absolutely no text of any kind anywhere in the image: no letters, no "
+    "numerals, no digits, no numbers, no words, no labels, no captions, no "
+    "signage, no typography, no logos, no watermarks. Every surface that "
+    "normally carries writing, such as calendars, clocks, books, paper, "
+    "screens, signs, and app icons, is shown blank, blurred, or reduced to "
+    "plain color shapes with no marks on it."
 )
 
 
 def generate_banner_image_bytes(prompt: str) -> bytes:
     """Generate a banner image and return raw image bytes.
 
-    GPT Image models return base64-encoded data in ``b64_json``; DALL-E may
-    return a temporary ``url`` instead.
-
-    :param prompt: DALL-E / GPT Image prompt text.
-    :return: Raw image bytes (typically PNG).
-    :raises RuntimeError: If the API response contains no image data.
+    :param prompt: Image prompt text. The text-free suffix is appended here, so
+        callers do not need to add it.
+    :return: Raw PNG bytes.
+    :raises RuntimeError: If the response contains no image data.
+    :raises requests.HTTPError: If the image server returns an error status.
     """
-    client = OpenAI()
+    base_url = os.environ.get("BLOGBOT_IMAGE_BASE_URL", DEFAULT_IMAGE_BASE_URL)
+    size = os.environ.get("BLOGBOT_IMAGE_SIZE", DEFAULT_IMAGE_SIZE)
+    steps = os.environ.get("BLOGBOT_IMAGE_STEPS")
+    api_key = os.environ.get("BLOGBOT_IMAGE_API_KEY")
+    timeout = float(os.environ.get("BLOGBOT_IMAGE_TIMEOUT", "600"))
+
     full_prompt = prompt.rstrip() + TEXT_FREE_SUFFIX
-    response = client.images.generate(
-        model=BANNER_MODEL,
-        prompt=full_prompt,
-        size=BANNER_SIZE,
-        quality=BANNER_QUALITY,
-        n=1,
+    if steps:
+        # sd-server reads native controls embedded in the prompt.
+        extra = json.dumps({"sample_params": {"sample_steps": int(steps)}})
+        full_prompt += f" <sd_cpp_extra_args>{extra}</sd_cpp_extra_args>"
+
+    headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+    response = requests.post(
+        f"{base_url.rstrip('/')}/images/generations",
+        json={"prompt": full_prompt, "size": size, "n": 1, "output_format": "png"},
+        headers=headers,
+        timeout=timeout,
     )
-    item = response.data[0]
-    if item.b64_json:
-        return base64.b64decode(item.b64_json)
-    if item.url:
-        img_response = requests.get(item.url, timeout=120)
-        img_response.raise_for_status()
-        return img_response.content
-    raise RuntimeError("No image data in OpenAI Images API response")
+    response.raise_for_status()
+    data = response.json().get("data") or []
+    if not data or not data[0].get("b64_json"):
+        raise RuntimeError(
+            f"No image data in image server response: {response.text[:200]}"
+        )
+    return base64.b64decode(data[0]["b64_json"])

@@ -1,8 +1,8 @@
 """GLM-backed structured generation via the Z.ai coding-plan endpoint.
 
 Used by the blogbot FastAPI app for text generation (LinkedIn, BlueSky,
-Substack, summary, tags). Banner/image generation stays on OpenAI (DALL-E),
-which still requires ``OPENAI_API_KEY``.
+Substack, summary, tags) and for writing banner image prompts. The banner image
+itself comes from the self-hosted sd-server (see ``images.py``).
 """
 
 import json
@@ -32,6 +32,7 @@ def generate_structured(
     user_prompt: str,
     model_cls: type[BaseModel],
     *,
+    system_prompt: str | None = None,
     num_attempts: int = 8,
 ) -> BaseModel:
     """Generate a pydantic-validated object from GLM via litellm.
@@ -40,6 +41,8 @@ def generate_structured(
     ``response_format`` / tool use, which the Z.ai coding-plan endpoint does not
     handle for these custom models). Code fences are stripped from the reply and
     the result is validated against ``model_cls``, retrying on failure.
+
+    :param system_prompt: System prompt text. Defaults to the social-post prompt.
     """
     api_key = os.environ.get("ZAI_API_KEY")
     if not api_key:
@@ -50,7 +53,7 @@ def generate_structured(
 
     schema = json.dumps(model_cls.model_json_schema(), ensure_ascii=False)
     system_text = (
-        f"{socialbot_sysprompt().content}\n\n"
+        f"{system_prompt or socialbot_sysprompt().content}\n\n"
         "Return ONLY a raw JSON object (no markdown, no code fences, no prose) "
         f"matching this JSON schema:\n{schema}"
     )
