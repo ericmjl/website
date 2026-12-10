@@ -56,9 +56,9 @@ We also added quick quizzes in the middle of the notebook. They mirror one of th
 
 Ben later ran the skill on a real paper and found that it pulled in a lot of content that wasn't about the paper and skipped the paper's own figures, so we added a rule that the notebook has to stick to the paper. Every main-text figure now gets a walkthrough built on Ben's figure annotator.
 
-We also made the figure walkthroughs float within the notebook, which makes it easy to study a figure while reading the other explanations.
+We also made the figure walkthroughs float within the notebook, which makes it easy to study a figure while reading the other explanations. Within the figure, you can mouse over the highlighted text to see exactly which part of the figure it refers to.
 
-![Ben's figure walkthrough floating within a notebook on the UMAP paper, stepping through Figure 1.](./floating-figure-panel.webp)
+![Ben's figure walkthrough floating within the TADF notebook, stepping through Figure 1 with highlighted terms linked to parts of the figure.](./floating-figure-panel.webp)
 
 The widgets came next. `ExplainLevels` was Howard's idea, built on his five reader levels, and I did a bit of work to turn it into a widget (widgetization, a new term I learned at snake_case), so that a reader can choose the level that fits them. I added `TangleLatex`, which lets readers drag a variable inside a real LaTeX equation and watch the result update. All I did there was point to what was already in [`wigglystuff`](https://github.com/koaning/wigglystuff), and I have [Konstantin Taletskiy](https://github.com/ktaletsk) to thank for reminding me that it existed. The methods flowchart that Howard started on Day 1 became a diagram that you can pan and step through.
 
