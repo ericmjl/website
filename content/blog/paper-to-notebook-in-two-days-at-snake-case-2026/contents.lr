@@ -64,6 +64,10 @@ The widgets came next. `ExplainLevels` was Howard's idea, built on his five read
 
 ![Howard's explanation ladder in the TADF notebook, at the undergrad level.](./explain-levels-undergrad.webp)
 
+Howard also created a widget that lets a reader step through a paper's materials and methods, which helps to disentangle what might be a messy protocol.
+
+![Howard's methods widget in the TADF notebook, on step 2 of 15, with the protocol diagram on the left and that step's details on the right.](./tadf-methods-stepper.webp)
+
 The prose checks came out of feedback on the notebooks that I collected from the group. On Friday morning I had written a processing-friendly prose skill in [my public skills repo](https://github.com/ericmjl/skills), and I pulled it into the project along with a script that checks the notebook prose. I also added a rule that a flagged sentence is "a sentence to look at again, not a sentence that must be rewritten."
 
 Howard reworked the explanation levels so that each one centers on the paper's main point (the question, what the authors did, what they found, why it matters, and its limits), grounded only in the paper, with a one-line summary on top. He also ran informal evals on this explanation ladder. [Leland McInnes](https://github.com/lmcinnes), a fellow attendee, had told us that our first version focused too much on mechanics and missed the main point, and that we should start at the expert level and simplify from there. The quiz changed alongside the levels. Readers now get five questions matched to the level they picked. Isabel then fixed a problem where the correct answer was too often the longest one. When I ran the skill on a paper about UMAP, a method for visualizing high-dimensional data, I hit the same problem, because always picking the longest option scored five out of five. [Maneesha](https://github.com/maneesha) tested the skill further and reminded us of what goes into designing a good assessment.
