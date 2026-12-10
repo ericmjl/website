@@ -36,45 +36,67 @@ What we built is a skill that holds instructions for building notebook elements 
 
 ## What we built
 
-Back in the room on Thursday, after lunch, Ben showed us the figure tool that he had built. It pulled the figures out of a chemistry paper that Ben had picked, on photocatalysis with TADF (thermally activated delayed fluorescence) molecules, by Fina and colleagues in *Chemical Science* (2026), and put each figure next to a chat window, so that you could discuss the figure with an agent. I tried the same kind of figure discussion with [marimo pair](https://github.com/marimo-team/marimo-pair), which puts an agent on the left and the notebook on the right; that's now the only way I work with notebooks. I asked the agent to go into a Socratic drill on the figures, and it pointed out a misconception that I had.
+Our first full test notebook was built on a chemistry paper that Ben had picked: photocatalysis with TADF (thermally activated delayed fluorescence) molecules, by Fina and colleagues in *Chemical Science* (2026). The notebook's hero banner gives the paper's claim in one line: "When less quencher makes more radicals." Roughly, a TADF photocatalyst can waste a photon if the quencher catches the short-lived singlet state before the long-lived triplet forms, and a lower quencher concentration can give more free radicals, because radical pairs born from the triplet escape the solvent cage more efficiently. I use this one paper as the running example below, and I'll walk through the notebook from top to bottom, crediting who built each piece.
 
-Placing annotation boxes on the figures was harder. The boxes were all offset by a certain amount, since the agent was literally just counting where the pixels were. So I asked it to overlay a 100-pixel grid on the figure and to use the grid as a reference without snapping to it. When the grid showed up, I was blown away: "Wait, wait, wait! It actually did it!" A little later, Ben got his own tool to place the boxes and explain each figure well, and his figure annotation skill, with an [anywidget](https://anywidget.dev) example, went into the repo that afternoon. That same chemistry paper also became the subject of our first full test notebook, a place to try those elements together.
+### The hero banner
 
 The notebook opens with a hero banner, because aesthetics matter when reading an explainer.
 
 ![Hero banner at the top of the TADF photocatalysis notebook, "When less quencher makes more radicals."](./tadf-hero-banner.webp)
 
-Isabel's notebook validator was the first pull request we merged. Howard added explanations at five reader levels, modeled on WIRED's [5 Levels](https://www.wired.com/video/series/5-levels/) videos. One of his worked examples was my 2016 paper on influenza, and he explained it in a way that I would never have thought of, even after studying flu for four years. He also built a flowchart of the methods in my paper that you could step through one step at a time, and when I read it, everything in it was accurate. Daina wrote evals with [Promptfoo](https://www.promptfoo.dev), and Isabel added a five-question quiz at the end of each notebook. Daina and I also turned our morning conversation into guidance for handling a field's vocabulary. Daina's point was that newer and interdisciplinary fields use language that varies more from paper to paper, and that makes them harder for a language model to explain well. That led us to suggest that the agent should first work out whether a paper comes from an established, an emerging, or an interdisciplinary field, and then tailor its use of vocabulary accordingly.
+### The explanation ladder
 
-We wanted a glossary of terms as well. For the TADF paper, the notebook also has a disambiguation table for ordinary words that are easy to hear in the wrong sense, because TADF is a term that is shared with OLED photophysics.
+`ExplainLevels` was Howard's idea, built on his explanations at five reader levels, modeled on WIRED's [5 Levels](https://www.wired.com/video/series/5-levels/) videos. I did a bit of work to turn it into a widget (widgetization, a new term I learned at snake_case), so that a reader can choose the level that fits them.
 
-![Disambiguation table in the TADF notebook, comparing what each term means in this paper and elsewhere.](./tadf-disambiguation.webp)
+![Howard's explanation ladder in the TADF notebook, at the undergrad level.](./explain-levels-undergrad.webp)
 
-Isabel also added quick quizzes in the middle of the notebook, on top of the final quiz. They mirror one of the best educational practices that I received as an undergrad at the [University of British Columbia](https://www.ubc.ca) (UBC), where lecturers would give us mid-lecture quizzes to check whether we understood a thing or not. Those quizzes forced us to recall.
+Howard reworked the explanation levels so that each one centers on the paper's main point (the question, what the authors did, what they found, why it matters, and its limits), grounded only in the paper, with a one-line summary on top. He also ran informal evals on this explanation ladder. [Leland McInnes](https://github.com/lmcinnes), a fellow attendee, had told us that our first version focused too much on mechanics and missed the main point, and that we should start at the expert level and simplify from there. As an aside, one of Howard's earlier worked examples was my 2016 paper on influenza, and he explained it in a way that I would never have thought of, even after studying flu for four years.
 
-![A quick quiz in the TADF notebook asking which phenol concentration gives more free radical cation.](./tadf-quick-quiz.webp)
+### The figure walkthrough
 
-![The five-question quiz at the end of the TADF notebook.](./tadf-final-quiz.webp)
+Back in the room on Thursday, after lunch, Ben showed us the figure tool that he had built. It pulled the figures out of the TADF paper and put each figure next to a chat window, so that you could discuss the figure with an agent. I tried the same kind of figure discussion with [marimo pair](https://github.com/marimo-team/marimo-pair), which puts an agent on the left and the notebook on the right; that's now the only way I work with notebooks. I asked the agent to go into a Socratic drill on the figures, and it pointed out a misconception that I had.
 
-Ben later ran the skill on a real paper and found that it pulled in a lot of content that wasn't about the paper and skipped the paper's own figures, so we added a rule that the notebook has to stick to the paper. Every main-text figure now gets a walkthrough built on Ben's figure annotator.
+Placing annotation boxes on the figures was harder. The boxes were all offset by a certain amount, since the agent was literally just counting where the pixels were. So I asked it to overlay a 100-pixel grid on the figure and to use the grid as a reference without snapping to it. When the grid showed up, I was blown away: "Wait, wait, wait! It actually did it!" A little later, Ben got his own tool to place the boxes and explain each figure well, and his figure annotation skill, with an [anywidget](https://anywidget.dev) example, went into the repo that afternoon. Every main-text figure now gets a walkthrough built on Ben's figure annotator.
 
 We also made the figure walkthroughs float within the notebook, which makes it easy to study a figure while reading the other explanations. Within the figure, you can mouse over the highlighted text to see exactly which part of the figure it refers to.
 
 ![Ben's figure walkthrough floating within the TADF notebook, stepping through Figure 1 with highlighted terms linked to parts of the figure.](./floating-figure-panel.webp)
 
-The widgets came next. `ExplainLevels` was Howard's idea, built on his five reader levels, and I did a bit of work to turn it into a widget (widgetization, a new term I learned at snake_case), so that a reader can choose the level that fits them. I added `TangleLatex`, which lets readers drag a variable inside a real LaTeX equation and watch the result update. All I did there was point to what was already in [`wigglystuff`](https://github.com/koaning/wigglystuff), and I have [Konstantin Taletskiy](https://github.com/ktaletsk) to thank for reminding me that it existed. The methods flowchart that Howard started on Day 1 became a diagram that you can pan and step through.
+### The methods stepper
 
-![Howard's explanation ladder in the TADF notebook, at the undergrad level.](./explain-levels-undergrad.webp)
-
-Howard also created a widget that lets a reader step through a paper's materials and methods, which helps to disentangle what might be a messy protocol.
+Howard also built a flowchart of the methods in my 2016 flu paper that you could step through one step at a time, and when I read it, everything in it was accurate. That flowchart became a widget that lets a reader step through a paper's materials and methods, which helps to disentangle what might be a messy protocol. Here it is on the TADF paper.
 
 ![Howard's methods widget in the TADF notebook, on step 2 of 15, with the protocol diagram on the left and that step's details on the right.](./tadf-methods-stepper.webp)
 
+### TangleLatex
+
+I added `TangleLatex`, which lets readers drag a variable inside a real LaTeX equation and watch the result update. All I did there was point to what was already in [`wigglystuff`](https://github.com/koaning/wigglystuff), and I have [Konstantin Taletskiy](https://github.com/ktaletsk) to thank for reminding me that it existed.
+
+### The glossary
+
+Daina and I turned our morning conversation into guidance for handling a field's vocabulary. Daina's point was that newer and interdisciplinary fields use language that varies more from paper to paper, and that makes them harder for a language model to explain well. That led us to suggest that the agent should first work out whether a paper comes from an established, an emerging, or an interdisciplinary field, and then tailor its use of vocabulary accordingly.
+
+We wanted a glossary of terms as well. For the TADF paper, the notebook also has a disambiguation table for ordinary words that are easy to hear in the wrong sense, because TADF is a term that is shared with OLED photophysics.
+
+![Disambiguation table in the TADF notebook, comparing what each term means in this paper and elsewhere.](./tadf-disambiguation.webp)
+
+### The quizzes
+
+Isabel added quick quizzes in the middle of the notebook, and a five-question quiz at the end. They mirror one of the best educational practices that I received as an undergrad at the [University of British Columbia](https://www.ubc.ca) (UBC), where lecturers would give us mid-lecture quizzes to check whether we understood a thing or not. Those quizzes forced us to recall.
+
+![A quick quiz in the TADF notebook asking which phenol concentration gives more free radical cation.](./tadf-quick-quiz.webp)
+
+![The five-question quiz at the end of the TADF notebook.](./tadf-final-quiz.webp)
+
+The quiz changed alongside the explanation levels. Readers now get five questions matched to the level they picked. Isabel then fixed a problem where the correct answer was too often the longest one. When I ran the skill on a paper about UMAP, a method for visualizing high-dimensional data, I hit the same problem, because always picking the longest option scored five out of five. [Maneesha](https://github.com/maneesha) tested the skill further and reminded us of what goes into designing a good assessment.
+
+### Checks on the notebook
+
+Isabel's notebook validator was the first pull request we merged, and Daina wrote evals with [Promptfoo](https://www.promptfoo.dev).
+
 The prose checks came out of feedback on the notebooks that I collected from the group. On Friday morning I had written a processing-friendly prose skill in [my public skills repo](https://github.com/ericmjl/skills), and I pulled it into the project along with a script that checks the notebook prose. I also added a rule that a flagged sentence is "a sentence to look at again, not a sentence that must be rewritten."
 
-Howard reworked the explanation levels so that each one centers on the paper's main point (the question, what the authors did, what they found, why it matters, and its limits), grounded only in the paper, with a one-line summary on top. He also ran informal evals on this explanation ladder. [Leland McInnes](https://github.com/lmcinnes), a fellow attendee, had told us that our first version focused too much on mechanics and missed the main point, and that we should start at the expert level and simplify from there. The quiz changed alongside the levels. Readers now get five questions matched to the level they picked. Isabel then fixed a problem where the correct answer was too often the longest one. When I ran the skill on a paper about UMAP, a method for visualizing high-dimensional data, I hit the same problem, because always picking the longest option scored five out of five. [Maneesha](https://github.com/maneesha) tested the skill further and reminded us of what goes into designing a good assessment.
-
-![One-line summary and explanation-level tabs.](./one-line-summary-level-tabs.webp)
+Ben later ran the skill on a real paper and found that it pulled in a lot of content that wasn't about the paper and skipped the paper's own figures, so we added a rule that the notebook has to stick to the paper.
 
 ## What I gained
 
