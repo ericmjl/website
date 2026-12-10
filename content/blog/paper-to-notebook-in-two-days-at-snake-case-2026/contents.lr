@@ -46,6 +46,14 @@ The notebook opens with a hero banner, because aesthetics matter when reading an
 
 Isabel's notebook validator was the first pull request we merged. Howard added explanations at five reader levels, modeled on WIRED's [5 Levels](https://www.wired.com/video/series/5-levels/) videos. One of his worked examples was my 2016 paper on influenza, and he explained it in a way that I would never have thought of, even after studying flu for four years. He also built a flowchart of the methods in my paper that you could step through one step at a time, and when I read it, everything in it was accurate. Daina wrote evals with [Promptfoo](https://www.promptfoo.dev), and Isabel added a five-question quiz at the end of each notebook. Daina and I also turned our morning conversation into guidance for handling a field's vocabulary. Daina's point was that newer and interdisciplinary fields use language that varies more from paper to paper, and that makes them harder for a language model to explain well. That led us to suggest that the agent should first work out whether a paper comes from an established, an emerging, or an interdisciplinary field, and then tailor its use of vocabulary accordingly.
 
+We wanted a glossary of terms as well. For the TADF paper, the notebook also has a disambiguation table for ordinary words that are easy to hear in the wrong sense, because TADF is a term that is shared with OLED photophysics.
+
+![Disambiguation table in the TADF notebook, comparing what each term means in this paper and elsewhere.](./tadf-disambiguation.webp)
+
+We also added quick quizzes in the middle of the notebook. They mirror one of the best educational practices that I received as an undergrad at the [University of British Columbia](https://www.ubc.ca) (UBC), where lecturers would give us mid-lecture quizzes to check whether we understood a thing or not. Those quizzes forced us to recall.
+
+![A quick quiz in the TADF notebook asking which phenol concentration gives more free radical cation.](./tadf-quick-quiz.webp)
+
 Ben later ran the skill on a real paper and found that it pulled in a lot of content that wasn't about the paper and skipped the paper's own figures, so we added a rule that the notebook has to stick to the paper. Every main-text figure now gets a walkthrough built on Ben's figure annotator.
 
 We also made the figure walkthroughs float within the notebook, which makes it easy to study a figure while reading the other explanations.
