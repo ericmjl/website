@@ -90,3 +90,18 @@ anywidget works. The islands bundle contains marimo's anywidget runtime, and thi
 4. Commit the notebook and the `.islands.html` file.
 
 If the notebook imports something Pyodide cannot install, the island will show a loader and then a cell error. `uvx marimo check <notebook>.py` is the local syntax check. It does not prove the WASM install.
+
+## Spreading one notebook across a post
+
+One notebook can feed widgets in several sections while the page still boots a single Pyodide runtime. Pass one `--placement label=cell_a,cell_b` per widget, using the cell function names:
+
+```bash
+uv run --no-project scripts/build_marimo_islands.py \
+  content/blog/so-how-exactly-are-llms-trained/llm-training-widgets.py \
+  -p next-token=next_token_controls,next_token_chart \
+  -p stages=stage_controls,stage_response
+```
+
+This writes `<notebook>.<label>.islands.html` for each placement, holding only those cells in a host panel with a loading line. The plain `<notebook>.islands.html` then holds the islands head, the cells that no placement claims (such as `imports`), and the payload. Put a placeholder for each placement where its widget belongs, and one placeholder for the plain fragment anywhere in the body, usually at the end. Every cell must be a named function, because placements map names to island stubs by file order.
+
+The placement loading line clears when the island has a rendered `.output` block, so it suits Plotly and markdown outputs. The canvas-based status script above is still what single-fragment builds use.

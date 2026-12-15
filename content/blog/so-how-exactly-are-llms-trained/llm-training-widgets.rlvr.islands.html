@@ -1,0 +1,45 @@
+<div class="marimo-islands-host marimo-islands-part">
+<p class="marimo-islands-status">Loading the interactive widget. It runs Python in your browser, so the first one can take a little while...</p>
+<script>
+(function () {
+  var script = document.currentScript;
+  var host = script && script.closest(".marimo-islands-host");
+  if (!host) return;
+  function rendered() {
+    // The islands runtime swaps each stub's <marimo-cell-output> for a
+    // rendered ".output" block once Pyodide has run the cell.
+    var outputs = host.querySelectorAll("marimo-island .output");
+    for (var i = 0; i < outputs.length; i++) {
+      if (outputs[i].children.length > 0) return true;
+    }
+    return false;
+  }
+  function settle() {
+    if (!rendered()) return;
+    var status = host.querySelector(".marimo-islands-status");
+    if (status) status.remove();
+    clearInterval(timer);
+  }
+  var timer = setInterval(settle, 300);
+  settle();
+})();
+</script>
+<marimo-island
+    data-app-id="main"
+    data-cell-id="PKri"
+    data-reactive="true"
+>
+    <marimo-cell-output>
+    </marimo-cell-output>
+    <marimo-cell-code hidden>start_rate%20%3D%20mo.ui.slider(%0A%20%20%20%20start%3D0.0%2C%0A%20%20%20%20stop%3D20.0%2C%0A%20%20%20%20step%3D0.5%2C%0A%20%20%20%20value%3D5.0%2C%0A%20%20%20%20label%3D%22Starting%20success%20rate%20(%25)%22%2C%0A%20%20%20%20show_value%3DTrue%2C%0A)%0Arollouts%20%3D%20mo.ui.slider(%0A%20%20%20%20start%3D10%2C%0A%20%20%20%20stop%3D200%2C%0A%20%20%20%20step%3D10%2C%0A%20%20%20%20value%3D100%2C%0A%20%20%20%20label%3D%22Attempts%20per%20problem%22%2C%0A%20%20%20%20show_value%3DTrue%2C%0A)%0Amo.vstack(%5Bstart_rate%2C%20rollouts%5D)</marimo-cell-code>
+</marimo-island>
+<marimo-island
+    data-app-id="main"
+    data-cell-id="Xref"
+    data-reactive="true"
+>
+    <marimo-cell-output>
+    </marimo-cell-output>
+    <marimo-cell-code hidden>def%20simulate_rlvr(rate%2C%20attempts%2C%20rounds%2C%20seed)%3A%0A%20%20%20%20%22%22%22Toy%20RLVR%20loop%3A%20the%20success%20rate%20only%20moves%20when%20some%20attempts%20succeed.%22%22%22%0A%20%20%20%20generator%20%3D%20np.random.default_rng(seed)%0A%20%20%20%20history%20%3D%20%5Brate%5D%0A%20%20%20%20current%20%3D%20rate%0A%20%20%20%20for%20round_number%20in%20range(rounds)%3A%0A%20%20%20%20%20%20%20%20successes%20%3D%20generator.binomial(attempts%2C%20current)%0A%20%20%20%20%20%20%20%20observed%20%3D%20successes%20%2F%20attempts%0A%20%20%20%20%20%20%20%20current%20%3D%20min(1.0%2C%20current%20%2B%202.0%20*%20observed%20*%20(1.0%20-%20current))%0A%20%20%20%20%20%20%20%20history.append(current)%0A%20%20%20%20return%20history%0A%0Asuccess_history%20%3D%20simulate_rlvr(start_rate.value%20%2F%20100%2C%20rollouts.value%2C%2020%2C%207)%0Ano_signal_chance%20%3D%20(1%20-%20start_rate.value%20%2F%20100)%20**%20rollouts.value%0A%0Arlvr_figure%20%3D%20go.Figure(%0A%20%20%20%20go.Scatter(%0A%20%20%20%20%20%20%20%20x%3Dlist(range(len(success_history)))%2C%0A%20%20%20%20%20%20%20%20y%3Dsuccess_history%2C%0A%20%20%20%20%20%20%20%20mode%3D%22lines%2Bmarkers%22%2C%0A%20%20%20%20%20%20%20%20line_color%3D%22%23e45756%22%2C%0A%20%20%20%20%20%20%20%20hovertemplate%3D%22Round%20%25%7Bx%7D%3A%20%25%7By%3A.0%25%7D%3Cextra%3E%3C%2Fextra%3E%22%2C%0A%20%20%20%20)%0A)%0Arlvr_figure.update_layout(%0A%20%20%20%20title%3D%22Toy%20training%20run%22%2C%0A%20%20%20%20xaxis_title%3D%22Round%20of%20training%22%2C%0A%20%20%20%20yaxis_title%3D%22Success%20rate%22%2C%0A%20%20%20%20yaxis_tickformat%3D%22.0%25%22%2C%0A%20%20%20%20yaxis_range%3D%5B-0.02%2C%201.02%5D%2C%0A%20%20%20%20height%3D320%2C%0A%20%20%20%20margin%3Ddict(l%3D50%2C%20r%3D20%2C%20t%3D50%2C%20b%3D40)%2C%0A)%0Amo.vstack(%0A%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20rlvr_figure%2C%0A%20%20%20%20%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20%20%20%20%20f%22At%20the%20starting%20success%20rate%2C%20the%20chance%20that%20a%20round%20of%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20f%22%7Brollouts.value%7D%20attempts%20has%20no%20successes%20at%20all%2C%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20f%22and%20so%20nothing%20to%20reward%2C%20is%20**%7Bno_signal_chance%3A.0%25%7D**.%22%0A%20%20%20%20%20%20%20%20)%2C%0A%20%20%20%20%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20%20%20%20%20%22*Illustrative%20only%3A%20a%20cartoon%20of%20the%20idea%2C%20where%20each%20round%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%22nudges%20the%20success%20rate%20up%20in%20proportion%20to%20how%20often%20the%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%22model%20succeeded.%20Real%20training%20is%20far%20more%20involved.*%22%0A%20%20%20%20%20%20%20%20)%2C%0A%20%20%20%20%5D%0A)</marimo-cell-code>
+</marimo-island>
+</div>

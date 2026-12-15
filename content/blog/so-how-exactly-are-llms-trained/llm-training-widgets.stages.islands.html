@@ -1,0 +1,45 @@
+<div class="marimo-islands-host marimo-islands-part">
+<p class="marimo-islands-status">Loading the interactive widget. It runs Python in your browser, so the first one can take a little while...</p>
+<script>
+(function () {
+  var script = document.currentScript;
+  var host = script && script.closest(".marimo-islands-host");
+  if (!host) return;
+  function rendered() {
+    // The islands runtime swaps each stub's <marimo-cell-output> for a
+    // rendered ".output" block once Pyodide has run the cell.
+    var outputs = host.querySelectorAll("marimo-island .output");
+    for (var i = 0; i < outputs.length; i++) {
+      if (outputs[i].children.length > 0) return true;
+    }
+    return false;
+  }
+  function settle() {
+    if (!rendered()) return;
+    var status = host.querySelector(".marimo-islands-status");
+    if (status) status.remove();
+    clearInterval(timer);
+  }
+  var timer = setInterval(settle, 300);
+  settle();
+})();
+</script>
+<marimo-island
+    data-app-id="main"
+    data-cell-id="bkHC"
+    data-reactive="true"
+>
+    <marimo-cell-output>
+    </marimo-cell-output>
+    <marimo-cell-code hidden>stage_choice%20%3D%20mo.ui.radio(%0A%20%20%20%20options%3D%5B%22After%20mid-training%22%2C%20%22After%20SFT%22%2C%20%22After%20RLHF%22%5D%2C%0A%20%20%20%20value%3D%22After%20mid-training%22%2C%0A%20%20%20%20label%3D%22Which%20stage%20has%20the%20model%20finished%3F%22%2C%0A%20%20%20%20inline%3DTrue%2C%0A)%0Astage_choice</marimo-cell-code>
+</marimo-island>
+<marimo-island
+    data-app-id="main"
+    data-cell-id="lEQa"
+    data-reactive="true"
+>
+    <marimo-cell-output>
+    </marimo-cell-output>
+    <marimo-cell-code hidden>stage_prompt%20%3D%20%22Summarise%20this%20assay%20protocol%20in%20three%20bullet%20points.%22%0Astage_replies%20%3D%20%7B%0A%20%20%20%20%22After%20mid-training%22%3A%20(%0A%20%20%20%20%20%20%20%20%22Summarise%20this%20assay%20protocol%20in%20three%20bullet%20points.%5Cn%22%0A%20%20%20%20%20%20%20%20%22Summarise%20the%20results%20in%20a%20table.%5Cn%22%0A%20%20%20%20%20%20%20%20%22List%20the%20reagents%20that%20you%20would%20need%20to%20repeat%20the%20assay.%5Cn%22%0A%20%20%20%20%20%20%20%20%22Describe%20the%20controls%20that%20the%20authors%20used...%22%0A%20%20%20%20)%2C%0A%20%20%20%20%22After%20SFT%22%3A%20(%0A%20%20%20%20%20%20%20%20%22-%20Cells%20are%20plated%20and%20treated%20with%20the%20compound%20for%2024%20hours.%5Cn%22%0A%20%20%20%20%20%20%20%20%22-%20Viability%20is%20read%20out%20with%20a%20luminescence%20assay.%5Cn%22%0A%20%20%20%20%20%20%20%20%22-%20Each%20condition%20is%20run%20in%20triplicate%20with%20a%20vehicle%20control.%22%0A%20%20%20%20)%2C%0A%20%20%20%20%22After%20RLHF%22%3A%20(%0A%20%20%20%20%20%20%20%20%22Great%20question!%20Here's%20a%20concise%20summary%20of%20the%20protocol%3A%5Cn%5Cn%22%0A%20%20%20%20%20%20%20%20%22-%20Cells%20are%20plated%20and%20treated%20with%20the%20compound%20for%2024%20hours.%5Cn%22%0A%20%20%20%20%20%20%20%20%22-%20Viability%20is%20read%20out%20with%20a%20luminescence%20assay.%5Cn%22%0A%20%20%20%20%20%20%20%20%22-%20Each%20condition%20is%20run%20in%20triplicate%20with%20a%20vehicle%20control.%5Cn%5Cn%22%0A%20%20%20%20%20%20%20%20%22Let%20me%20know%20if%20you'd%20like%20me%20to%20expand%20on%20any%20of%20these%20steps!%22%0A%20%20%20%20)%2C%0A%7D%0Amo.vstack(%0A%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20mo.md(f%22**Prompt%3A**%20%7Bstage_prompt%7D%22)%2C%0A%20%20%20%20%20%20%20%20mo.md(%22**Response%3A**%22)%2C%0A%20%20%20%20%20%20%20%20mo.plain_text(stage_replies%5Bstage_choice.value%5D)%2C%0A%20%20%20%20%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20%20%20%20%20%22*Illustrative%20only%3A%20I%20made%20up%20these%20responses%20to%20show%20the%20kind%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%22of%20change%20that%20each%20stage%20makes.%20They%20aren't%20real%20model%20outputs.*%22%0A%20%20%20%20%20%20%20%20)%2C%0A%20%20%20%20%5D%0A)</marimo-cell-code>
+</marimo-island>
+</div>
