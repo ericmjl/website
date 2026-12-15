@@ -1,0 +1,45 @@
+<div class="marimo-islands-host marimo-islands-part">
+<p class="marimo-islands-status">Loading the interactive widget. It runs Python in your browser, so the first one can take a little while...</p>
+<script>
+(function () {
+  var script = document.currentScript;
+  var host = script && script.closest(".marimo-islands-host");
+  if (!host) return;
+  function rendered() {
+    // The islands runtime swaps each stub's <marimo-cell-output> for a
+    // rendered ".output" block once Pyodide has run the cell.
+    var outputs = host.querySelectorAll("marimo-island .output");
+    for (var i = 0; i < outputs.length; i++) {
+      if (outputs[i].children.length > 0) return true;
+    }
+    return false;
+  }
+  function settle() {
+    if (!rendered()) return;
+    var status = host.querySelector(".marimo-islands-status");
+    if (status) status.remove();
+    clearInterval(timer);
+  }
+  var timer = setInterval(settle, 300);
+  settle();
+})();
+</script>
+<marimo-island
+    data-app-id="main"
+    data-cell-id="MJUe"
+    data-reactive="true"
+>
+    <marimo-cell-output>
+    </marimo-cell-output>
+    <marimo-cell-code hidden>temperature%20%3D%20mo.ui.slider(%0A%20%20%20%20start%3D0.1%2C%0A%20%20%20%20stop%3D2.0%2C%0A%20%20%20%20step%3D0.1%2C%0A%20%20%20%20value%3D1.0%2C%0A%20%20%20%20label%3D%22Temperature%22%2C%0A%20%20%20%20show_value%3DTrue%2C%0A)%0Aresample%20%3D%20mo.ui.button(label%3D%22Sample%20ten%20more%20tokens%22%2C%20value%3D0%2C%20on_click%3Dlambda%20count%3A%20count%20%2B%201)%0Amo.hstack(%5Btemperature%2C%20resample%5D%2C%20justify%3D%22start%22%2C%20gap%3D2)</marimo-cell-code>
+</marimo-island>
+<marimo-island
+    data-app-id="main"
+    data-cell-id="vblA"
+    data-reactive="true"
+>
+    <marimo-cell-output>
+    </marimo-cell-output>
+    <marimo-cell-code hidden>def%20next_token_probabilities(logits%2C%20temp)%3A%0A%20%20%20%20%22%22%22Turn%20made-up%20scores%20into%20probabilities%20at%20a%20given%20temperature.%22%22%22%0A%20%20%20%20scaled%20%3D%20np.asarray(logits)%20%2F%20temp%0A%20%20%20%20weights%20%3D%20np.exp(scaled%20-%20scaled.max())%0A%20%20%20%20return%20weights%20%2F%20weights.sum()%0A%0Adef%20sample_tokens(tokens%2C%20probs%2C%20count%2C%20seed)%3A%0A%20%20%20%20%22%22%22Draw%20tokens%20at%20random%2C%20in%20proportion%20to%20their%20probabilities.%22%22%22%0A%20%20%20%20generator%20%3D%20np.random.default_rng(seed)%0A%20%20%20%20return%20list(generator.choice(tokens%2C%20size%3Dcount%2C%20p%3Dprobs))%0A%0Acandidate_tokens%20%3D%20%5B%22mat%22%2C%20%22floor%22%2C%20%22sofa%22%2C%20%22rug%22%2C%20%22roof%22%2C%20%22keyboard%22%2C%20%22moon%22%5D%0Acandidate_scores%20%3D%20%5B3.0%2C%202.2%2C%201.8%2C%201.5%2C%200.6%2C%200.2%2C%20-1.5%5D%0Atoken_probs%20%3D%20next_token_probabilities(candidate_scores%2C%20temperature.value)%0Asampled%20%3D%20sample_tokens(candidate_tokens%2C%20token_probs%2C%2010%2C%202026%20%2B%20resample.value)%0A%0Atoken_figure%20%3D%20go.Figure(%0A%20%20%20%20go.Bar(%0A%20%20%20%20%20%20%20%20x%3Dcandidate_tokens%2C%0A%20%20%20%20%20%20%20%20y%3Dtoken_probs%2C%0A%20%20%20%20%20%20%20%20marker_color%3D%22%234c78a8%22%2C%0A%20%20%20%20%20%20%20%20hovertemplate%3D%22%25%7Bx%7D%3A%20%25%7By%3A.1%25%7D%3Cextra%3E%3C%2Fextra%3E%22%2C%0A%20%20%20%20)%0A)%0Atoken_figure.update_layout(%0A%20%20%20%20title%3D'Next%20token%20after%20%22The%20cat%20sat%20on%20the%22'%2C%0A%20%20%20%20yaxis_title%3D%22Probability%22%2C%0A%20%20%20%20yaxis_tickformat%3D%22.0%25%22%2C%0A%20%20%20%20yaxis_range%3D%5B0%2C%201%5D%2C%0A%20%20%20%20height%3D320%2C%0A%20%20%20%20margin%3Ddict(l%3D50%2C%20r%3D20%2C%20t%3D50%2C%20b%3D40)%2C%0A)%0Amo.vstack(%0A%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20token_figure%2C%0A%20%20%20%20%20%20%20%20mo.md(%22**Ten%20sampled%20tokens%3A**%20%22%20%2B%20%22%2C%20%22.join(sampled))%2C%0A%20%20%20%20%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20%20%20%20%20%22*Illustrative%20only%3A%20the%20scores%20are%20made%20up%2C%20and%20a%20real%20model%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%22chooses%20among%20tens%20of%20thousands%20of%20tokens.*%22%0A%20%20%20%20%20%20%20%20)%2C%0A%20%20%20%20%5D%0A)</marimo-cell-code>
+</marimo-island>
+</div>

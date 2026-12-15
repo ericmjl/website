@@ -20,6 +20,10 @@ Before going through them, it helps to know what "training" changes. A model is 
 
 In [pre-training](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf), the model reads a huge amount of internet and book data and learns to predict the next token, which is roughly the next piece of a word. We hide what comes next, the model guesses, and the weights move so that the right guess becomes more likely. Chris estimated the size of this data at tens or hundreds of trillions of tokens.
 
+The widget below is a toy version of that guess. Move the [temperature](https://huggingface.co/blog/how-to-generate) slider to see how it spreads the probabilities out, which is one reason why the same prompt can get different answers.
+
+<div class="marimo-islands" data-fragment="llm-training-widgets.next-token.islands.html"></div>
+
 Every new model architecture gets pre-trained from scratch. A new architecture can't reuse the old weights, so the new model has to read all the books again. What does carry forward is anything that earlier models produced, because those outputs can go into the next model's training data.
 
 Labs also now work with a mostly fixed pool of pre-training data. Early generations each got a much bigger dataset than the last, first books and then a scrape of the internet, but today the data grows slowly from year to year. So a lot of research goes into architectures that learn more from the same data. Chris described two ways to fit more knowledge into a model: make it bigger so that it can store more in its weights, or make it better at storing knowledge at the same size.
@@ -62,6 +66,10 @@ The original recipe was to give the model a question, have it write many answers
 
 People's taste shapes the earlier stages too, because people choose what data goes in. Chris pointed out that RLHF is the first stage where that taste becomes the explicit target: we change the weights so that the model writes messages that people are likely to give a thumbs up. Safety shows up here as well, since the model gets penalised for racist or offensive responses. On top of what's trained into the weights, there's a second safeguard, a separate classifier that reads the conversation as it happens and can cut the model off.
 
+To make the stages so far more concrete, the widget below shows one prompt and the kind of reply that you might get after each stage.
+
+<div class="marimo-islands" data-fragment="llm-training-widgets.stages.islands.html"></div>
+
 ### What this means for you
 
 I'd guess that its polite tone and its eagerness to please come mostly from RLHF, which rewards responses that people like. For a scientist, that eagerness might show up as a model that agrees too readily with your hypothesis. A prompt can push back on this, for example by asking the model to argue against your interpretation, but the pull towards answers that people like is in the weights, so I'd treat agreement from a model as weak evidence.
@@ -75,6 +83,10 @@ Every stage so far is prescriptive. We hide the next token, and if the model doe
 That score is the only feedback. We run the same problem many times, say a hundred, and maybe the model gets it right five times and wrong ninety-five times. Then we update the weights so that whatever the model did in the five good runs becomes more likely and whatever it did in the bad runs becomes less likely, and we repeat that over and over.
 
 Two requirements fall out of this setup. First, we need a grader that can tell right from wrong, but we don't need to know the path to the answer. For a maths proof, we can formalise the statement and check the proof automatically, with no person reading it. Second, the model has to succeed at least a small fraction of the time. If it never gets the problem right, there's nothing to reward, and it learns nothing.
+
+You can try that second requirement in the toy simulation below. Set the starting success rate to zero, and the training run goes nowhere.
+
+<div class="marimo-islands" data-fragment="llm-training-widgets.rlvr.islands.html"></div>
 
 An RL task looks a lot like an evaluation: a question plus a way to grade the answer. In practice, the first step towards fixing a weakness is often an evaluation that shows the model failing, and if there's enough data, that evaluation becomes an RL task. The difference is quantity. An evaluation might have ten or twenty really good tasks, while an RL environment needs more than a hundred, because training changes the model, and a handful of examples would overfit it to those few cases.
 
@@ -110,6 +122,10 @@ My third reason is that every RL environment is one that people chose to build. 
 
 Taken together, I think a jagged frontier is what this recipe should produce. Capability rises fastest on tasks that can be checked automatically, that the pre-trained model can already do some of the time, and that someone decided to build an environment for. All three are properties of the training setup, which is why two tasks that feel equally hard to a person can land on opposite sides of the frontier.
 
+The sketch below shows what that hunch looks like with made-up tasks.
+
+<div class="marimo-islands" data-fragment="llm-training-widgets.frontier.islands.html"></div>
+
 ## Prompting, fine-tuning, or asking the vendor
 
 When I wonder whether a model will be good at something, I can now ask three questions based on these stages. Was there a lot of this kind of material in the data that the model learned from? Could someone check the answer automatically? Has anyone had a reason to build a training environment for it? If the answers are yes, I'd expect the model to be strong. If they're no, I'd expect it to be shakier, however easy the task looks, and I'd check its work more carefully.
@@ -127,6 +143,8 @@ When a vendor says "we fine-tuned it on biology", these are the questions I'd as
 - What happens to your model when the underlying base model gets a new release?
 
 Thanks to Chris for walking us through all of this and for answering our many questions.
+
+<div class="marimo-islands" data-fragment="llm-training-widgets.islands.html"></div>
 ---
 pub_date: 2026-12-15
 ---
