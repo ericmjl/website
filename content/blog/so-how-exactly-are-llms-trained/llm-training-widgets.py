@@ -38,7 +38,7 @@ def next_token_controls(mo):
         show_value=True,
     )
     resample = mo.ui.button(label="Sample ten more tokens", value=0, on_click=lambda count: count + 1)
-    mo.hstack([temperature, resample], justify="start", gap=2)
+    mo.hstack([temperature, resample], justify="start", gap=2, wrap=True)
     return resample, temperature
 
 
