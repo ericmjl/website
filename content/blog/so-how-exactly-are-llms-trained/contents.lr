@@ -30,6 +30,10 @@ Labs also now work with a mostly fixed pool of pre-training data. Early generati
 
 I asked how researchers can tell early on that a new architecture is worth pursuing. The answer was lower [perplexity](https://en.wikipedia.org/wiki/Perplexity) on held-out validation data (perplexity measures how surprised the model is by text it hasn't seen), and the improvement has to hold across many scales. If the gap between the new architecture and the old one shrinks as the model and data grow, the change probably only helps at small scale. Serving cost matters too, because different architectures cost very different amounts to run. Researchers try an idea on a small model with a small slice of the data, scale it up if it still looks good, and go back to the drawing board when it fails, which happens often.
 
+The widget below shows this leading indicator on the classic scaling-law plot from [Kaplan et al. (2020)](https://arxiv.org/abs/2001.08361).
+
+<div class="marimo-islands" data-fragment="llm-training-widgets.scaling.islands.html"></div>
+
 The stages also explain release numbers. The big, discontinuous jumps between model generations usually come from a new architecture that went through pre-training from the beginning. The smaller point releases usually come from the same model, saved after mid-training, with more rounds of post-training on top.
 
 ### What this means for you

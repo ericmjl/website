@@ -282,5 +282,139 @@ def frontier_chart(go, mo, np, rl_effort):
     return
 
 
+@app.cell(hide_code=True)
+def scaling_controls(mo):
+    scaling_scenario = mo.ui.radio(
+        options=["Gap holds across scales", "Gap shrinks as scale grows"],
+        value="Gap holds across scales",
+        label="What the new architecture does:",
+        inline=True,
+    )
+    largest_scale = mo.ui.slider(
+        start=9.0,
+        stop=13.0,
+        step=0.5,
+        value=11.0,
+        label="Largest training set shown (log10 tokens)",
+        show_value=True,
+    )
+    mo.vstack([scaling_scenario, largest_scale])
+    return largest_scale, scaling_scenario
+
+
+@app.cell(hide_code=True)
+def scaling_chart(go, largest_scale, mo, np, scaling_scenario):
+    def baseline_loss(tokens):
+        """Made-up power law for the old architecture: loss = E + A / D^alpha."""
+        return 1.5 + 40.0 / tokens**0.12
+
+    def new_architecture_loss(tokens, scenario):
+        """Made-up power law for the new architecture, depending on the scenario."""
+        if scenario == "Gap holds across scales":
+            return 1.38 + 34.0 / tokens**0.12
+        return baseline_loss(tokens) - 0.35 * (1e8 / tokens) ** 0.1
+
+    smallest_tokens = 1e7
+    largest_tokens = 10 ** largest_scale.value
+    scaling_tokens = np.logspace(7, largest_scale.value, 300)
+    baseline_ppl = np.exp(baseline_loss(scaling_tokens))
+    new_ppl = np.exp(new_architecture_loss(scaling_tokens, scaling_scenario.value))
+
+    scaling_figure = go.Figure()
+    scaling_figure.add_trace(
+        go.Scatter(
+            x=scaling_tokens,
+            y=baseline_ppl,
+            mode="lines",
+            name="Baseline architecture",
+            line=dict(color="#4c78a8", width=3),
+            hovertemplate="%{x:.2g} tokens: perplexity %{y:.1f}<extra></extra>",
+        )
+    )
+    scaling_figure.add_trace(
+        go.Scatter(
+            x=scaling_tokens,
+            y=new_ppl,
+            mode="lines",
+            name="New architecture",
+            line=dict(color="#e45756", width=3),
+            hovertemplate="%{x:.2g} tokens: perplexity %{y:.1f}<extra></extra>",
+        )
+    )
+    for guide in [1e8, 1e9, 1e10, 1e11, 1e12]:
+        if not smallest_tokens * 1.5 <= guide <= largest_tokens / 1.5:
+            continue
+        top = float(np.exp(baseline_loss(guide)))
+        bottom = float(np.exp(new_architecture_loss(guide, scaling_scenario.value)))
+        scaling_figure.add_trace(
+            go.Scatter(
+                x=[guide, guide],
+                y=[bottom, top],
+                mode="lines",
+                line=dict(color="#555555", width=1.5, dash="dot"),
+                showlegend=False,
+                hoverinfo="skip",
+            )
+        )
+        scaling_figure.add_annotation(
+            x=np.log10(guide),
+            y=np.log10(np.sqrt(top * bottom)),
+            text=f"−{(top - bottom) / top:.0%}",
+            showarrow=False,
+            xanchor="left",
+            xshift=4,
+            font=dict(size=11, color="#333333"),
+            bgcolor="rgba(255,255,255,0.75)",
+        )
+    scaling_figure.add_annotation(
+        x=0.98,
+        y=0.98,
+        xref="paper",
+        yref="paper",
+        text="Dotted lines compare the two<br>curves at the same training set size",
+        showarrow=False,
+        align="right",
+        xanchor="right",
+        yanchor="top",
+        font=dict(size=11, color="#555555"),
+    )
+    scaling_figure.update_layout(
+        title="Made-up scaling laws",
+        xaxis=dict(
+            title="Training tokens (training set size)",
+            type="log",
+            range=[7, largest_scale.value],
+        ),
+        yaxis=dict(title="Validation perplexity (held-out data)", type="log"),
+        height=420,
+        legend=dict(orientation="h", y=-0.25),
+        margin=dict(l=60, r=20, t=50, b=40),
+    )
+    if scaling_scenario.value == "Gap holds across scales":
+        scaling_note = (
+            "The new curve sits lower at every training set size shown, "
+            "so the gain holds as the models and data grow."
+        )
+    else:
+        scaling_note = (
+            "The new curve starts lower, but the gap shrinks as the training set grows, "
+            "so the gain probably only helps at small scale."
+        )
+    mo.vstack(
+        [
+            scaling_figure,
+            mo.md(scaling_note),
+            mo.md(
+                "*Illustrative only: made-up curves, drawn from a power law of the "
+                "form loss = E + A / D^alpha, with perplexity = exp(loss). They are "
+                "not measured results.*"
+            ),
+        ]
+    )
+    return
+
+
+
+
 if __name__ == "__main__":
     app.run()

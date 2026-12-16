@@ -1,0 +1,45 @@
+<div class="marimo-islands-host marimo-islands-part">
+<p class="marimo-islands-status">Loading the interactive widget. It runs Python in your browser, so the first one can take a little while...</p>
+<script>
+(function () {
+  var script = document.currentScript;
+  var host = script && script.closest(".marimo-islands-host");
+  if (!host) return;
+  function rendered() {
+    // The islands runtime swaps each stub's <marimo-cell-output> for a
+    // rendered ".output" block once Pyodide has run the cell.
+    var outputs = host.querySelectorAll("marimo-island .output");
+    for (var i = 0; i < outputs.length; i++) {
+      if (outputs[i].children.length > 0) return true;
+    }
+    return false;
+  }
+  function settle() {
+    if (!rendered()) return;
+    var status = host.querySelector(".marimo-islands-status");
+    if (status) status.remove();
+    clearInterval(timer);
+  }
+  var timer = setInterval(settle, 300);
+  settle();
+})();
+</script>
+<marimo-island
+    data-app-id="main"
+    data-cell-id="RGSE"
+    data-reactive="true"
+>
+    <marimo-cell-output>
+    </marimo-cell-output>
+    <marimo-cell-code hidden>scaling_scenario%20%3D%20mo.ui.radio(%0A%20%20%20%20options%3D%5B%22Gap%20holds%20across%20scales%22%2C%20%22Gap%20shrinks%20as%20scale%20grows%22%5D%2C%0A%20%20%20%20value%3D%22Gap%20holds%20across%20scales%22%2C%0A%20%20%20%20label%3D%22What%20the%20new%20architecture%20does%3A%22%2C%0A%20%20%20%20inline%3DTrue%2C%0A)%0Alargest_scale%20%3D%20mo.ui.slider(%0A%20%20%20%20start%3D9.0%2C%0A%20%20%20%20stop%3D13.0%2C%0A%20%20%20%20step%3D0.5%2C%0A%20%20%20%20value%3D11.0%2C%0A%20%20%20%20label%3D%22Largest%20training%20set%20shown%20(log10%20tokens)%22%2C%0A%20%20%20%20show_value%3DTrue%2C%0A)%0Amo.vstack(%5Bscaling_scenario%2C%20largest_scale%5D)</marimo-cell-code>
+</marimo-island>
+<marimo-island
+    data-app-id="main"
+    data-cell-id="Kclp"
+    data-reactive="true"
+>
+    <marimo-cell-output>
+    </marimo-cell-output>
+    <marimo-cell-code hidden>def%20baseline_loss(tokens)%3A%0A%20%20%20%20%22%22%22Made-up%20power%20law%20for%20the%20old%20architecture%3A%20loss%20%3D%20E%20%2B%20A%20%2F%20D%5Ealpha.%22%22%22%0A%20%20%20%20return%201.5%20%2B%2040.0%20%2F%20tokens**0.12%0A%0Adef%20new_architecture_loss(tokens%2C%20scenario)%3A%0A%20%20%20%20%22%22%22Made-up%20power%20law%20for%20the%20new%20architecture%2C%20depending%20on%20the%20scenario.%22%22%22%0A%20%20%20%20if%20scenario%20%3D%3D%20%22Gap%20holds%20across%20scales%22%3A%0A%20%20%20%20%20%20%20%20return%201.38%20%2B%2034.0%20%2F%20tokens**0.12%0A%20%20%20%20return%20baseline_loss(tokens)%20-%200.35%20*%20(1e8%20%2F%20tokens)%20**%200.1%0A%0Asmallest_tokens%20%3D%201e7%0Alargest_tokens%20%3D%2010%20**%20largest_scale.value%0Ascaling_tokens%20%3D%20np.logspace(7%2C%20largest_scale.value%2C%20300)%0Abaseline_ppl%20%3D%20np.exp(baseline_loss(scaling_tokens))%0Anew_ppl%20%3D%20np.exp(new_architecture_loss(scaling_tokens%2C%20scaling_scenario.value))%0A%0Ascaling_figure%20%3D%20go.Figure()%0Ascaling_figure.add_trace(%0A%20%20%20%20go.Scatter(%0A%20%20%20%20%20%20%20%20x%3Dscaling_tokens%2C%0A%20%20%20%20%20%20%20%20y%3Dbaseline_ppl%2C%0A%20%20%20%20%20%20%20%20mode%3D%22lines%22%2C%0A%20%20%20%20%20%20%20%20name%3D%22Baseline%20architecture%22%2C%0A%20%20%20%20%20%20%20%20line%3Ddict(color%3D%22%234c78a8%22%2C%20width%3D3)%2C%0A%20%20%20%20%20%20%20%20hovertemplate%3D%22%25%7Bx%3A.2g%7D%20tokens%3A%20perplexity%20%25%7By%3A.1f%7D%3Cextra%3E%3C%2Fextra%3E%22%2C%0A%20%20%20%20)%0A)%0Ascaling_figure.add_trace(%0A%20%20%20%20go.Scatter(%0A%20%20%20%20%20%20%20%20x%3Dscaling_tokens%2C%0A%20%20%20%20%20%20%20%20y%3Dnew_ppl%2C%0A%20%20%20%20%20%20%20%20mode%3D%22lines%22%2C%0A%20%20%20%20%20%20%20%20name%3D%22New%20architecture%22%2C%0A%20%20%20%20%20%20%20%20line%3Ddict(color%3D%22%23e45756%22%2C%20width%3D3)%2C%0A%20%20%20%20%20%20%20%20hovertemplate%3D%22%25%7Bx%3A.2g%7D%20tokens%3A%20perplexity%20%25%7By%3A.1f%7D%3Cextra%3E%3C%2Fextra%3E%22%2C%0A%20%20%20%20)%0A)%0Afor%20guide%20in%20%5B1e8%2C%201e9%2C%201e10%2C%201e11%2C%201e12%5D%3A%0A%20%20%20%20if%20not%20smallest_tokens%20*%201.5%20%3C%3D%20guide%20%3C%3D%20largest_tokens%20%2F%201.5%3A%0A%20%20%20%20%20%20%20%20continue%0A%20%20%20%20top%20%3D%20float(np.exp(baseline_loss(guide)))%0A%20%20%20%20bottom%20%3D%20float(np.exp(new_architecture_loss(guide%2C%20scaling_scenario.value)))%0A%20%20%20%20scaling_figure.add_trace(%0A%20%20%20%20%20%20%20%20go.Scatter(%0A%20%20%20%20%20%20%20%20%20%20%20%20x%3D%5Bguide%2C%20guide%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20y%3D%5Bbottom%2C%20top%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20mode%3D%22lines%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20line%3Ddict(color%3D%22%23555555%22%2C%20width%3D1.5%2C%20dash%3D%22dot%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20showlegend%3DFalse%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20hoverinfo%3D%22skip%22%2C%0A%20%20%20%20%20%20%20%20)%0A%20%20%20%20)%0A%20%20%20%20scaling_figure.add_annotation(%0A%20%20%20%20%20%20%20%20x%3Dnp.log10(guide)%2C%0A%20%20%20%20%20%20%20%20y%3Dnp.log10(np.sqrt(top%20*%20bottom))%2C%0A%20%20%20%20%20%20%20%20text%3Df%22%E2%88%92%7B(top%20-%20bottom)%20%2F%20top%3A.0%25%7D%22%2C%0A%20%20%20%20%20%20%20%20showarrow%3DFalse%2C%0A%20%20%20%20%20%20%20%20xanchor%3D%22left%22%2C%0A%20%20%20%20%20%20%20%20xshift%3D4%2C%0A%20%20%20%20%20%20%20%20font%3Ddict(size%3D11%2C%20color%3D%22%23333333%22)%2C%0A%20%20%20%20%20%20%20%20bgcolor%3D%22rgba(255%2C255%2C255%2C0.75)%22%2C%0A%20%20%20%20)%0Ascaling_figure.add_annotation(%0A%20%20%20%20x%3D0.98%2C%0A%20%20%20%20y%3D0.98%2C%0A%20%20%20%20xref%3D%22paper%22%2C%0A%20%20%20%20yref%3D%22paper%22%2C%0A%20%20%20%20text%3D%22Dotted%20lines%20compare%20the%20two%3Cbr%3Ecurves%20at%20the%20same%20training%20set%20size%22%2C%0A%20%20%20%20showarrow%3DFalse%2C%0A%20%20%20%20align%3D%22right%22%2C%0A%20%20%20%20xanchor%3D%22right%22%2C%0A%20%20%20%20yanchor%3D%22top%22%2C%0A%20%20%20%20font%3Ddict(size%3D11%2C%20color%3D%22%23555555%22)%2C%0A)%0Ascaling_figure.update_layout(%0A%20%20%20%20title%3D%22Made-up%20scaling%20laws%22%2C%0A%20%20%20%20xaxis%3Ddict(%0A%20%20%20%20%20%20%20%20title%3D%22Training%20tokens%20(training%20set%20size)%22%2C%0A%20%20%20%20%20%20%20%20type%3D%22log%22%2C%0A%20%20%20%20%20%20%20%20range%3D%5B7%2C%20largest_scale.value%5D%2C%0A%20%20%20%20)%2C%0A%20%20%20%20yaxis%3Ddict(title%3D%22Validation%20perplexity%20(held-out%20data)%22%2C%20type%3D%22log%22)%2C%0A%20%20%20%20height%3D420%2C%0A%20%20%20%20legend%3Ddict(orientation%3D%22h%22%2C%20y%3D-0.25)%2C%0A%20%20%20%20margin%3Ddict(l%3D60%2C%20r%3D20%2C%20t%3D50%2C%20b%3D40)%2C%0A)%0Aif%20scaling_scenario.value%20%3D%3D%20%22Gap%20holds%20across%20scales%22%3A%0A%20%20%20%20scaling_note%20%3D%20(%0A%20%20%20%20%20%20%20%20%22The%20new%20curve%20sits%20lower%20at%20every%20training%20set%20size%20shown%2C%20%22%0A%20%20%20%20%20%20%20%20%22so%20the%20gain%20holds%20as%20the%20models%20and%20data%20grow.%22%0A%20%20%20%20)%0Aelse%3A%0A%20%20%20%20scaling_note%20%3D%20(%0A%20%20%20%20%20%20%20%20%22The%20new%20curve%20starts%20lower%2C%20but%20the%20gap%20shrinks%20as%20the%20training%20set%20grows%2C%20%22%0A%20%20%20%20%20%20%20%20%22so%20the%20gain%20probably%20only%20helps%20at%20small%20scale.%22%0A%20%20%20%20)%0Amo.vstack(%0A%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20scaling_figure%2C%0A%20%20%20%20%20%20%20%20mo.md(scaling_note)%2C%0A%20%20%20%20%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20%20%20%20%20%22*Illustrative%20only%3A%20made-up%20curves%2C%20drawn%20from%20a%20power%20law%20of%20the%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%22form%20loss%20%3D%20E%20%2B%20A%20%2F%20D%5Ealpha%2C%20with%20perplexity%20%3D%20exp(loss).%20They%20are%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%22not%20measured%20results.*%22%0A%20%20%20%20%20%20%20%20)%2C%0A%20%20%20%20%5D%0A)</marimo-cell-code>
+</marimo-island>
+</div>
