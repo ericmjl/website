@@ -8,33 +8,44 @@ In November, I had a chance to learn more deeply about the method by which large
 
 If you're a data scientist or computational scientist in biotech or pharma, you probably use these models every day without ever having trained one. Training happens in a sequence of stages, which I'll go through one at a time. Each one ends with what I think it means for you: what it explains about how the model behaves, and which problems a better prompt or better context can fix versus which ones are baked into the weights.
 
-Knowing the stages also helps explain the way models can be brilliant at one task and oddly bad at a neighbouring one that looks just as hard. [Ethan Mollick](https://www.linkedin.com/in/emollick) calls this the [jagged frontier](https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged) he and his co-authors studied it in a [Harvard Business School](https://www.hbs.edu) [working paper](https://www.hbs.edu/faculty/Pages/item.aspx?num=64700). I'll walk through the training stages first and come back to the jaggedness at the end, followed by some practical advice.
+Knowing the stages also helps explain the way models can be brilliant at one task and oddly bad at a neighbouring one that looks just as hard. [Ethan Mollick](https://www.linkedin.com/in/emollick) calls this the [jagged frontier](https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged); he and his co-authors studied in a [Harvard Business School](https://www.hbs.edu) [working paper](https://www.hbs.edu/faculty/Pages/item.aspx?num=64700). I'll walk through the training stages first and come back to the jaggedness at the end, followed by some practical advice.
 
 ## The three stages
 
-Chris described training as three broad stages that act on the same model, one after the other: pre-training, mid-training, and post-training. Post-training then has three methods of its own: [supervised fine-tuning](https://arxiv.org/abs/2203.02155) (SFT), [reinforcement learning from human feedback](https://arxiv.org/abs/1706.03741) (RLHF), and [reinforcement learning from verifiable rewards](https://arxiv.org/abs/2411.15124) (RLVR).
+Training follows three broad stages:
 
-Before going through them, it helps to know what "training" changes. A model is a very large collection of numbers called weights, and in every stage, at every step, all of the weights get updated. To decide how, we take a derivative of the error (or the score) with respect to the weights. For each weight, the derivative tells us how much the error would change if we nudged that weight a little in one direction, holding all the others fixed. Doing that for every weight tells us which way to move each one so that the error goes down or the score goes up. The stages differ in what data the model sees and in what counts as a good output, but this update step stays the same.
+1. pre-training,
+2. mid-training, and
+3. post-training.
+
+Post-training then has three methods of its own:
+
+- [supervised fine-tuning](https://arxiv.org/abs/2203.02155) (SFT),
+- [reinforcement learning from human feedback](https://arxiv.org/abs/1706.03741) (RLHF), and
+- [reinforcement learning from verifiable rewards](https://arxiv.org/abs/2411.15124) (RLVR).
+
+Before going through them, it helps to know what "training" changes. A language model is a very large collection of numbers called weights, and in every stage, at every step, all of the weights get updated. To decide how the update happens, we take a derivative of the error (or the score) with respect to the weights. For each weight, the derivative tells us how much the error would change if we nudged that weight a little in one direction, holding all the others fixed. Doing that for every weight tells us which way to move each one so that the error goes down (or the score goes up). The stages differ in what data the model sees and in what counts as a good output, but the act of updating weights remains the same.
 
 ## Pre-training
 
-In [pre-training](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf), the model reads a huge amount of internet and book data and learns to predict the next token, which is roughly the next piece of a word. We hide what comes next, the model guesses, and the weights move so that the right guess becomes more likely. Chris estimated the size of this data at tens or hundreds of trillions of tokens.
+In [pre-training](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf), the model reads a huge amount of internet and book data and learns to predict the next token, which is roughly the next piece of a word. We hide what comes next, the model guesses, and the weights move so that the right guess becomes more likely. The estimated the size of this data is about tens to hundreds of trillions of tokens.
 
-The widget below is a toy version of that guess. Move the [temperature](https://huggingface.co/blog/how-to-generate) slider to see how it spreads the probabilities out, which is one reason why the same prompt can get different answers.
+The widget below shows a toy version of how that guess works. Move the [temperature](https://huggingface.co/blog/how-to-generate) slider to see how it spreads the probabilities out, which is one reason why the same prompt can get different answers.
 
 <div class="marimo-islands" data-fragment="llm-training-widgets.next-token.islands.html"></div>
 
-Every new model architecture gets pre-trained from scratch. A new architecture can't reuse the old weights, so the new model has to read all the books again. What does carry forward is anything that earlier models produced, because those outputs can go into the next model's training data.
+Every new model architecture gets pre-trained from scratch. A new architecture can't reuse the old weights, so the new model has to read all the books again. What can carry forward is any text that earlier models produced, because those outputs can go into the next model's training data.
 
-Labs also now work with a mostly fixed pool of pre-training data. Early generations each got a much bigger dataset than the last, first books and then a scrape of the internet, but today the data grows slowly from year to year. So a lot of research goes into architectures that learn more from the same data. Chris described two ways to fit more knowledge into a model: make it bigger so that it can store more in its weights, or make it better at storing knowledge at the same size.
+The frontier labs nowadays work with a mostly similar pool of pre-training data, reflecting an exhaustion of internet text available to be used. Early generations each got a much bigger dataset than the last, first books and then a scrape of the internet, but today the data grows slowly from year to year. As such, much research goes into architectures that learn more from the same data. There are two ways to fit more knowledge into a model:
 
-I asked how researchers can tell early on that a new architecture is worth pursuing. The answer was lower [perplexity](https://en.wikipedia.org/wiki/Perplexity) on held-out validation data (perplexity measures how surprised the model is by text it hasn't seen), and the improvement has to hold across many scales. If the gap between the new architecture and the old one shrinks as the model and data grow, the change probably only helps at small scale. Serving cost matters too, because different architectures cost very different amounts to run. Researchers try an idea on a small model with a small slice of the data, scale it up if it still looks good, and go back to the drawing board when it fails, which happens often.
+- make it bigger so that it can store more in its weights, or
+- make it better at storing knowledge at the same size.
+
+I asked how researchers can tell early on that a new architecture is worth pursuing. The answer was lower [perplexity](https://en.wikipedia.org/wiki/Perplexity) on held-out validation data (perplexity measures how surprised the model is by text it hasn't seen), and the improvement has to hold across many scales. If the gap between the new architecture and the old one shrinks as the model and data grow, the change probably only helps at small scale. Serving cost matters too, because different architectures cost very different amounts to run. Researchers try an idea on a small model with a small slice of the data, scale it up if it still looks good, and go back to the drawing board when it fails (which happens often, as is research).
 
 The widget below shows this leading indicator on the classic scaling-law plot from [Kaplan et al. (2020)](https://arxiv.org/abs/2001.08361).
 
 <div class="marimo-islands" data-fragment="llm-training-widgets.scaling.islands.html"></div>
-
-The stages also explain release numbers. The big, discontinuous jumps between model generations usually come from a new architecture that went through pre-training from the beginning. The smaller point releases usually come from the same model, saved after mid-training, with more rounds of post-training on top.
 
 ### What this means for you
 
@@ -42,21 +53,21 @@ Most of what a model knows gets stored in its weights during pre-training. If yo
 
 ## Mid-training
 
-Mid-training keeps the same model and the same next-token prediction for roughly the last couple of per cent of training, but on a smaller set of much higher-quality data, such as good scientific papers. The data doesn't need labels. It only has to exist, the way a book exists, so that the model can predict its way through it. Open model reports, such as [OLMo 2](https://arxiv.org/abs/2501.00656), describe this stage too.
+Mid-training keeps the same model and the same next-token prediction for roughly the last couple of per cent of training, but on a smaller set of much higher-quality data, such as good scientific papers. Like internet text, this data does not need labels; it only has to exist, the way a book exists, so that the model can predict its way through it. Open model reports, such as [OLMo 2](https://arxiv.org/abs/2501.00656), describe this stage too.
 
 Mid-training is also where a lab can add a new kind of data. Sometimes a model can't do a task at all, and as the section on verifiable rewards explains, that leaves later training nothing to work with. In that case, one fix is to put more of the relevant data, such as protein, DNA, or RNA sequences, into mid-training for the next model run.
 
-Getting data into mid-training is hard, though. A fixed amount of compute goes into this stage, so every new dataset dilutes the compute spent on everything else, and the result goes into the model that everybody uses. Researchers need a strong case that new data is worth including and that it doesn't hurt, say, the model's ability to make slides.
+Getting data into mid-training is hard, though. Typically, a fixed amount of compute goes into this stage (my take is that it's driven by economics), so every new dataset dilutes the compute spent on everything else, and the result goes into the model that everybody uses. Researchers may need a strong case that new data is worth including and that it doesn't hurt other capabilities.
 
 ### What this means for you
 
-Mid-training is where a lab decides how much of the specialised data that we work with, like biological sequences, a general model gets to see. If a general model performs at chance on a sequence task, my hunch is that the gap comes from what it saw in training, and that a cleverer prompt won't close it. Only the lab can add that data, so perhaps the right move is a specialised model, or a check on whether a later release does better.
+Mid-training is where a lab decides how much of the specialised data that we work with, like biological sequences, a general model gets to see. If a general model performs at chance on a sequence task, my hunch is that the gap comes from what it saw in training, and that a cleverer prompt won't close it. Only the lab can add that data, so perhaps the right move is to look for a model that someone else has already trained on that kind of data, such as a model built for protein, DNA, or RNA sequences, and to try the next general release on the same task before spending more time on prompts.
 
 ## Post-training with supervised fine-tuning
 
 After mid-training, the model is very good at continuing text, but it doesn't yet behave like an assistant. Supervised fine-tuning changes that. It's still next-token prediction, but on chat threads and instruction data: we tell the model to do a task, and it has to predict the output of that task. This is how the model learns that when you ask a question, it should answer it, instead of continuing with a list of more questions, as plain text continuation might.
 
-SFT data now goes beyond instructions. It also includes reasoning traces from larger models, so that a smaller model learns how a bigger one works through a problem, including when the bigger model decided to call a tool. Safety training starts here too. If someone asks how to make a bioweapon, the answer that the model learns to predict is a refusal.
+SFT data now goes beyond instructions. It can also include reasoning traces from larger models, so that a smaller model learns how a bigger one works through a problem, including when the bigger model decided to call a tool. Safety training starts here too. If someone asks how to make a bioweapon, the answer that the model learns to predict is a refusal.
 
 ### What this means for you
 
@@ -84,15 +95,11 @@ Chris called RLVR the stage that made thinking models and agents possible.
 
 Every stage so far is prescriptive. We hide the next token, and if the model doesn't produce that exact token, it's wrong and gets updated. RLVR drops that. We give the model a problem whose answer we can check, and we don't tell it how to get there. In Chris's example, the model has to find sequences with a particular property, and we already have labels for which sequences have it. The model is free to think, run analyses, and call tools along the way. At the end, a grader compares its picks to the labels and gives it a score, so if it got three right and five wrong, it might score negative two.
 
-That score is the only feedback. We run the same problem many times, say a hundred, and maybe the model gets it right five times and wrong ninety-five times. Then we update the weights so that whatever the model did in the five good runs becomes more likely and whatever it did in the bad runs becomes less likely, and we repeat that over and over.
+That score is the only feedback. We run the same problem many times, say a hundred, and maybe the model gets it right five times and wrong ninety-five times. Then, through RL weight update (which is too deep to go into here), we update the weights so that whatever the model did in the five good runs becomes more likely and whatever it did in the bad runs becomes less likely, and we repeat that over and over.
 
 Two requirements fall out of this setup. First, we need a grader that can tell right from wrong, but we don't need to know the path to the answer. For a maths proof, we can formalise the statement and check the proof automatically, with no person reading it. Second, the model has to succeed at least a small fraction of the time. If it never gets the problem right, there's nothing to reward, and it learns nothing.
 
-You can try that second requirement in the toy simulation below. Set the starting success rate to zero, and the training run goes nowhere.
-
-<div class="marimo-islands" data-fragment="llm-training-widgets.rlvr.islands.html"></div>
-
-An RL task looks a lot like an evaluation: a question plus a way to grade the answer. In practice, the first step towards fixing a weakness is often an evaluation that shows the model failing, and if there's enough data, that evaluation becomes an RL task. The difference is quantity. An evaluation might have ten or twenty really good tasks, while an RL environment needs more than a hundred, because training changes the model, and a handful of examples would overfit it to those few cases.
+And by the way, an RL task looks a lot like an evaluation: a question plus a way to grade the answer. In practice, the first step towards fixing a weakness is often an evaluation that shows the model failing, and if there's enough data, that evaluation becomes an RL task. The difference is quantity. An evaluation might have ten or twenty really good tasks, while an RL environment needs more than a hundred, because training changes the model, and a handful of examples would overfit it to those few cases.
 
 RLVR is also how models learn to use tools, since almost every RL environment gives the model some. To teach agents to message each other, for example, trainers can put the model in an environment with one tool that lists the other agents working on the task and another that sends one of them a message. The grader only cares whether the task got done, so more and more of what the model writes in these environments is read by other models instead of by people.
 
