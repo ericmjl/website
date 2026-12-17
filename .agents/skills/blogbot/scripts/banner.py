@@ -110,6 +110,28 @@ def banner_sysprompt():
 
     Do **NOT** mention text, lettering, labels, signs, screens, documents, or
     typography in the image description unless you are forbidding them (always forbid).
+
+    **Mood and palette requirement (high priority, overrides the
+    palette-variety guideline above):**
+    Every banner must feel cheerful, bright, colourful and joyful, like a sunny morning.
+    Always set the scene in bright daylight or warm morning sunshine. Never choose a
+    nocturne, night, dusk, twilight, storm, fog or moonlit setting, and never describe
+    dark, charcoal, black, deep indigo or heavy shadowed areas. Use a light and airy
+    palette: warm golds, sunny yellows, fresh leaf greens, clear sky blues and coral
+    pinks, with plenty of light. If the topic involves difficulty or failure, show it
+    with light, colourful imagery rather than darkness.
+
+    **Watercolour technique requirement:**
+    Describe a true loose watercolour painted on textured cold-press paper: transparent
+    wet-on-wet washes, soft bleeding edges, pigment blooms and backruns, visible paper
+    grain and granulation, and loose gestural brushwork. Avoid ink outlines, crisp line
+    art, and polished digital or storybook illustration.
+
+    **Full-bleed background requirement:**
+    The whole background must be covered edge to edge with soft, light, colourful
+    washes, such as pale sky blue, lemon yellow, peach and mint, so colour reaches every
+    edge and corner. White paper shows only as small highlights within the washes, never
+    as an empty white background, vignette, border or margin around the painting.
     """
 
 
