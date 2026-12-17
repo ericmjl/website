@@ -143,9 +143,9 @@ When I wonder whether a model will be good at something, I can now ask three que
 
 Prompting is probably enough when the model already gets the task right some of the time and the problem is format, tone, persistence, or missing context. Those are the same problems that labs fix with the system prompt, and missing context is something we can paste in.
 
-Training your own model only seems worth it to me when the requirements that Chris described for RLVR are in place. You need a grader that can tell a right answer from a wrong one, more than a hundred tasks so that training doesn't overfit to a few examples, and a model that already succeeds on the task at least occasionally. Chris's first step towards fixing a weakness was to build an evaluation that shows the model failing, and that seems like the right first step for us too. If the model never succeeds, more post-training won't help, and the fix probably needs data at the mid-training level, which might be out of reach for most teams outside the labs. There's also a cost that I think is easy to miss. Every new model architecture gets pre-trained from scratch, so a model that you fine-tuned on top of today's release might not carry forward when a better one comes out, and you might find yourself redoing the work for each release.
+Training your own model only seems worth it to me when the requirements for RLVR are in place. You need a grader that can tell a right answer from a wrong one, more than a hundred tasks so that training doesn't overfit to a few examples, and a model that already succeeds on the task at least occasionally. The first step towards fixing a weakness is to build an evaluation that shows the model failing. If the model never succeeds, more post-training won't help, and the fix probably needs data at the mid-training level, which might be out of reach for most teams. There's also a cost that I think is easy to miss. Every new model architecture gets pre-trained from scratch, so a model that you fine-tuned on top of today's release might not carry forward when a better one comes out, and you might find yourself redoing the work for each release.
 
-When a vendor says "we fine-tuned it on biology", these are the questions I'd ask, based on the stages above:
+So, when a vendor says "we fine-tuned it on biology", these are the questions I'd ask, based on the stages above:
 
 - Which stage did you change? Continued training on unlabelled papers or sequences is a different thing from instruction examples, and both are different from reinforcement learning against a grader.
 - If you used reinforcement learning, what did the grader check, how many tasks did you train on, and how often did the base model succeed before training?
@@ -153,7 +153,7 @@ When a vendor says "we fine-tuned it on biology", these are the questions I'd as
 - How did you check that the model didn't get worse at everything else?
 - What happens to your model when the underlying base model gets a new release?
 
-Thanks to Chris for walking us through all of this and for answering our many questions.
+Many thanks to Chris for walking us through all of this and for answering our multitude of questions!
 
 <div class="marimo-islands" data-fragment="llm-training-widgets.islands.html"></div>
 ---
