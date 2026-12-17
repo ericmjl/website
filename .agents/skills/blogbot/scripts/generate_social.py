@@ -34,6 +34,25 @@ from pydantic import BaseModel, Field, model_validator
 
 load_dotenv()
 
+# LinkedIn length budget. The assembled LinkedIn post (hook, authority
+# elements, main content, call to action, ending question, P.S., hashtags,
+# separators and URL) must be at most LINKEDIN_MAX_CHARS characters. The
+# per-section caps below sum, with separators, to about 2,700 characters, so
+# the model writes succinctly and still has room for the URL.
+LINKEDIN_MAX_CHARS = 3000
+LINKEDIN_HOOK_LINE1_MAX = 60
+LINKEDIN_HOOK_LINE2_MAX = 90
+LINKEDIN_HOOK_LINE3_MAX = 110
+LINKEDIN_AUTHORITY_MAX_ITEMS = 1
+LINKEDIN_AUTHORITY_CONTENT_MAX = 300
+LINKEDIN_AUTHORITY_EXAMPLE_MAX = 200
+LINKEDIN_MAIN_MAX_ITEMS = 3
+LINKEDIN_MAIN_SECTION_MAX = 320
+LINKEDIN_CTA_MAX = 220
+LINKEDIN_ENDING_QUESTION_MAX = 140
+LINKEDIN_PS_BRIDGE_MAX = 140
+LINKEDIN_HASHTAGS_MAX = 80
+
 LEARN_ANYTHING_PS_BLOCK = (
     "Daniel Chen and I are organizing a retreat on how to learn anything "
     "with AI, February 2027. Applications open to the waitlist first: "
@@ -85,6 +104,15 @@ def compose_linkedin_post(text, url):
     topic to the learn-anything retreat thesis (the skill that survives AI
     is the ability to walk into a foreign field and own it). Do NOT mention
     the retreat details or URL in ps_bridge; those are appended automatically.
+
+    HARD LENGTH BUDGET: the assembled LinkedIn post, including the P.S.,
+    the URL, the hashtags and all blank lines, must be 3000 characters or
+    fewer. Section caps: hook lines 60 / 90 / 110 characters; at most 1
+    authority element (content 300, example 200); 1 to 3 main content
+    sections of at most 320 characters each; call to action 220; ending
+    question 140; ps_bridge 140; hashtags 80 in total. Aim for about 2500
+    characters overall. Be succinct: pick the few points that earn a click
+    rather than summarising the whole post.
     """
 
 
@@ -159,7 +187,12 @@ def compose_substack_post(text, title, url):
 
 class LinkedInPostSection(BaseModel):
     content: str = Field(
-        ..., description="The content of a section in the LinkedIn post"
+        ...,
+        description=(
+            "The content of a section in the LinkedIn post. At most 320 "
+            "characters: make one point in one to three short sentences."
+        ),
+        max_length=LINKEDIN_MAIN_SECTION_MAX,
     )
     section_type: Optional[str] = Field(
         None, description="Type: story, insight, lesson, example"
@@ -176,6 +209,7 @@ class LinkedInHook(BaseModel):
             "Make them feel 'this is about ME.' "
             "Should be 60 characters or less for maximum impact."
         ),
+        max_length=LINKEDIN_HOOK_LINE1_MAX,
     )
     line2: str = Field(
         ...,
@@ -183,16 +217,20 @@ class LinkedInHook(BaseModel):
             "Scroll-Stop Interjection: Use a bold, surprising, or emotionally charged statement "
             "that interrupts scrolling. Name what hurts or what's at stake for the reader. "
             "Could be a shocking fact, strong opinion, or unexpected insight. "
-            "Jolt the viewer out of autopilot and make them pay attention."
+            "Jolt the viewer out of autopilot and make them pay attention. "
+            "At most 90 characters."
         ),
+        max_length=LINKEDIN_HOOK_LINE2_MAX,
     )
     line3: str = Field(
         ...,
         description=(
             "Curiosity Gap: Create a gap between what the viewer knows and wants to know. "
             "Tease an answer, reveal, or transformation without giving it away. "
-            "Compel the viewer to click 'see more' to satisfy their curiosity."
+            "Compel the viewer to click 'see more' to satisfy their curiosity. "
+            "At most 110 characters."
         ),
+        max_length=LINKEDIN_HOOK_LINE3_MAX,
     )
 
 
@@ -200,9 +238,17 @@ class LinkedInAuthorityElement(BaseModel):
     story_type: str = Field(
         ..., description="Type: personal_story, lesson_learned, failure, success"
     )
-    content: str = Field(..., description="The authority-building content")
+    content: str = Field(
+        ...,
+        description="The authority-building content. At most 300 characters.",
+        max_length=LINKEDIN_AUTHORITY_CONTENT_MAX,
+    )
     specific_example: Optional[str] = Field(
-        None, description="Concrete example demonstrating expertise"
+        None,
+        description=(
+            "Concrete example demonstrating expertise. At most 200 characters."
+        ),
+        max_length=LINKEDIN_AUTHORITY_EXAMPLE_MAX,
     )
 
 
@@ -212,10 +258,22 @@ class LinkedInPost(BaseModel):
     )
     authority_elements: List[LinkedInAuthorityElement] = Field(
         default_factory=list,
-        description="Personal stories, lessons, or insights that build authority and trust",
+        description=(
+            "Personal stories, lessons, or insights that build authority and "
+            "trust. At most 1 element; leave the list empty if none is needed."
+        ),
+        max_length=LINKEDIN_AUTHORITY_MAX_ITEMS,
     )
     main_content: List[LinkedInPostSection] = Field(
-        ..., description="The meat of the content, broken into digestible sections"
+        ...,
+        description=(
+            "The meat of the content, broken into digestible sections. "
+            "Use 1 to 3 sections, each at most 320 characters. Do not "
+            "summarise every part of the blog post; pick the points that "
+            "make the reader want to click through."
+        ),
+        min_length=1,
+        max_length=LINKEDIN_MAIN_MAX_ITEMS,
     )
     call_to_action: str = Field(
         ...,
@@ -224,12 +282,17 @@ class LinkedInPost(BaseModel):
             "Match the ask to what they can actually do: for lab scientists, "
             "'send this to your biostatistics core' or 'raise it at your next methods meeting' "
             "is more plausible than 'code it yourself.' "
-            "Always include the blog post URL."
+            "Always include the blog post URL. At most 220 characters."
         ),
+        max_length=LINKEDIN_CTA_MAX,
     )
     ending_question: str = Field(
         ...,
-        description="Specific question designed to generate thoughtful comments and discussion",
+        description=(
+            "Specific question designed to generate thoughtful comments and "
+            "discussion. One sentence, at most 140 characters."
+        ),
+        max_length=LINKEDIN_ENDING_QUESTION_MAX,
     )
     ps_bridge: str = Field(
         ...,
@@ -244,12 +307,13 @@ class LinkedInPost(BaseModel):
             "'This came from one of my own domain jumps.' (c) tools post: "
             "'Tools change; the ability to learn any field on demand does not.' "
             "(d) fallback: 'The skill that survives AI is the ability to walk "
-            "into a foreign field and master it.'"
+            "into a foreign field and master it.' At most 140 characters."
         ),
+        max_length=LINKEDIN_PS_BRIDGE_MAX,
     )
     hashtags: List[str] = Field(
         ...,
-        max_items=5,
+        max_length=5,
         description=(
             "List of relevant hashtags, including some outside main niche if valuable. "
             "They should always begin with '#'."
@@ -275,7 +339,42 @@ class LinkedInPost(BaseModel):
                 raise ValueError(
                     f"Authority element of type '{element.story_type}' should include specific example"
                 )
+        hashtags_text = " ".join(hashtag.lower() for hashtag in self.hashtags)
+        if len(hashtags_text) > LINKEDIN_HASHTAGS_MAX:
+            raise ValueError(
+                f"Hashtags total {len(hashtags_text)} characters; "
+                f"they must total at most {LINKEDIN_HASHTAGS_MAX}."
+            )
+        assembled = self.format_post()
+        if len(assembled) > LINKEDIN_MAX_CHARS:
+            breakdown = ", ".join(
+                f"{name}={length}" for name, length in self.section_lengths().items()
+            )
+            raise ValueError(
+                f"Assembled LinkedIn post is {len(assembled)} characters; "
+                f"it must be at most {LINKEDIN_MAX_CHARS}. Section lengths: "
+                f"{breakdown}. Shorten the longest sections."
+            )
         return self
+
+    def section_lengths(self) -> dict:
+        """Character length of each assembled LinkedIn section."""
+        authority = sum(
+            len(e.content) + (len(e.specific_example) if e.specific_example else 0)
+            for e in self.authority_elements
+        )
+        return {
+            "hook": sum(
+                len(line)
+                for line in (self.hook.line1, self.hook.line2, self.hook.line3)
+            ),
+            "authority_elements": authority,
+            "main_content": sum(len(s.content) for s in self.main_content),
+            "call_to_action": len(self.call_to_action),
+            "ending_question": len(self.ending_question),
+            "ps": len(f"P.S. {self.ps_bridge} {LEARN_ANYTHING_PS_BLOCK}"),
+            "hashtags": len(" ".join(hashtag.lower() for hashtag in self.hashtags)),
+        }
 
     def format_post(self) -> str:
         post_content = f"{self.hook.line1}\n{self.hook.line2}\n{self.hook.line3}\n\n"
@@ -591,6 +690,29 @@ def main():
         socialbot_sysprompt().content,
     )
     linkedin_text = enforce_blog_url(linkedin_post.format_post(), url)
+    if len(linkedin_text) > LINKEDIN_MAX_CHARS:
+        print(
+            json.dumps(
+                {
+                    "error": (
+                        f"LinkedIn post is {len(linkedin_text)} characters "
+                        f"after URL enforcement; limit is "
+                        f"{LINKEDIN_MAX_CHARS}."
+                    )
+                }
+            )
+        )
+        sys.exit(1)
+    print(
+        "LinkedIn section lengths: "
+        + json.dumps(
+            {
+                **linkedin_post.section_lengths(),
+                "total": len(linkedin_text),
+            }
+        ),
+        file=sys.stderr,
+    )
 
     bluesky_post = generate_structured(
         compose_bluesky_post(body, url).content,
