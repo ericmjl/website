@@ -54,9 +54,10 @@ LINKEDIN_PS_BRIDGE_MAX = 140
 LINKEDIN_HASHTAGS_MAX = 80
 
 LEARN_ANYTHING_PS_BLOCK = (
-    "Daniel Chen and I are organizing a retreat on how to learn anything "
-    "with AI, February 2027. Applications open to the waitlist first: "
-    "https://learn-anything.nonlinearlabs.ai/"
+    "Daniel Chen and I are running our first retreat on how to learn "
+    "anything with AI in February 2027. Admission is now closed, but you "
+    "can leave your email to hear more about it once the first retreat is "
+    "done: https://learn-anything.nonlinearlabs.ai/"
 )
 
 
