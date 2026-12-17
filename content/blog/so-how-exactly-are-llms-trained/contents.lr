@@ -163,17 +163,17 @@ twitter_handle: ericmjl
 ---
 summary:
 
-In this post, I share what I learned from Chris Hayduk at OpenAI about how LLMs are trained, covering pre-training, mid-training, and post-training (SFT, RLHF, RLVR), and what each stage explains about how models behave, why the frontier is jagged, and when prompting, fine-tuning, or asking a vendor makes sense. What will you ask yourself the next time a model seems brilliant at one task and oddly bad at a neighbouring one?
+In this post, I recount what I learned from Chris Hayduk of OpenAI about how large language models are trained, from pre-training on internet text through mid-training, supervised fine-tuning, RLHF, and reinforcement learning with verifiable rewards. For each stage, I share what it explains about model behaviour and which problems prompting can fix versus which are baked into the weights. I also use the stages to explore why the AI capability frontier is so jagged. If two tasks look equally hard to you but the model aces one and fumbles the other, could the training recipe explain why?
 ---
 tags:
 
 llm
 training
-weights
-prompts
-agents
-rewards
-data
-jagged frontier
-reinforcement learning
 language models
+rlhf
+prompting
+biotech
+pre-training
+fine-tuning
+machine learning
+jagged frontier
