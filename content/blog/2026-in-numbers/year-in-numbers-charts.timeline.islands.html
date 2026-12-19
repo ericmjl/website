@@ -1,0 +1,36 @@
+<div class="marimo-islands-host marimo-islands-part">
+<p class="marimo-islands-status">Loading the interactive widget. It runs Python in your browser, so the first one can take a little while...</p>
+<script>
+(function () {
+  var script = document.currentScript;
+  var host = script && script.closest(".marimo-islands-host");
+  if (!host) return;
+  function rendered() {
+    // The islands runtime swaps each stub's <marimo-cell-output> for a
+    // rendered ".output" block once Pyodide has run the cell.
+    var outputs = host.querySelectorAll("marimo-island .output");
+    for (var i = 0; i < outputs.length; i++) {
+      if (outputs[i].children.length > 0) return true;
+    }
+    return false;
+  }
+  function settle() {
+    if (!rendered()) return;
+    var status = host.querySelector(".marimo-islands-status");
+    if (status) status.remove();
+    clearInterval(timer);
+  }
+  var timer = setInterval(settle, 300);
+  settle();
+})();
+</script>
+<marimo-island
+    data-app-id="main"
+    data-cell-id="Xref"
+    data-reactive="true"
+>
+    <marimo-cell-output>
+    </marimo-cell-output>
+    <marimo-cell-code hidden>def%20day_number(iso_date)%3A%0A%20%20%20%20import%20datetime%0A%0A%20%20%20%20return%20(datetime.date.fromisoformat(iso_date)%20-%20datetime.date(2026%2C%201%2C%201)).days%0A%0Adef%20build_timeline()%3A%0A%20%20%20%20lanes%20%3D%20%5B%22Family%20trip%22%2C%20%22Work%20trip%22%2C%20%22Teaching%22%2C%20%22Talk%20or%20panel%22%5D%0A%20%20%20%20fig%20%3D%20go.Figure()%0A%20%20%20%20for%20lane%20in%20lanes%3A%0A%20%20%20%20%20%20%20%20events%20%3D%20%5Bevent%20for%20event%20in%20year_events%20if%20event%5B3%5D%20%3D%3D%20lane%5D%0A%20%20%20%20%20%20%20%20starts%20%3D%20%5Bday_number(event%5B0%5D)%20for%20event%20in%20events%5D%0A%20%20%20%20%20%20%20%20lengths%20%3D%20%5Bmax(day_number(event%5B1%5D)%20-%20day_number(event%5B0%5D)%20%2B%201%2C%200)%20for%20event%20in%20events%5D%0A%20%20%20%20%20%20%20%20spans%20%3D%20%5Bevent%5B3%5D%20%3D%3D%20%22Family%20trip%22%20or%20event%5B3%5D%20%3D%3D%20%22Work%20trip%22%20for%20event%20in%20events%5D%0A%20%20%20%20%20%20%20%20fig.add_trace(%0A%20%20%20%20%20%20%20%20%20%20%20%20go.Bar(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20x%3D%5Blength%20if%20span%20else%200%20for%20length%2C%20span%20in%20zip(lengths%2C%20spans)%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20y%3D%5Blane%5D%20*%20len(events)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20base%3Dstarts%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20orientation%3D%22h%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20marker_color%3Dcolours%5Blane%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20name%3Dlane%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20customdata%3D%5B%5Bevent%5B2%5D%2C%20event%5B0%5D%2C%20event%5B1%5D%5D%20for%20event%20in%20events%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20hovertemplate%3D%22%25%7Bcustomdata%5B0%5D%7D%3Cbr%3E%25%7Bcustomdata%5B1%5D%7D%20to%20%25%7Bcustomdata%5B2%5D%7D%3Cextra%3E%3C%2Fextra%3E%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20showlegend%3DFalse%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20points%20%3D%20%5Bevent%20for%20event%20in%20events%20if%20event%5B3%5D%20in%20(%22Teaching%22%2C%20%22Talk%20or%20panel%22)%5D%0A%20%20%20%20%20%20%20%20if%20points%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20fig.add_trace(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20go.Scatter(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20x%3D%5Bday_number(event%5B0%5D)%20%2B%200.5%20for%20event%20in%20points%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20y%3D%5Blane%5D%20*%20len(points)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20mode%3D%22markers%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20marker%3Ddict(size%3D13%2C%20color%3Dcolours%5Blane%5D%2C%20line%3Ddict(width%3D1%2C%20color%3D%22white%22))%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20customdata%3D%5B%5Bevent%5B2%5D%2C%20event%5B0%5D%5D%20for%20event%20in%20points%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20hovertemplate%3D%22%25%7Bcustomdata%5B0%5D%7D%3Cbr%3E%25%7Bcustomdata%5B1%5D%7D%3Cextra%3E%3C%2Fextra%3E%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20showlegend%3DFalse%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20%20%20%20%20)%0A%20%20%20%20month_starts%20%3D%20%5B0%2C%2031%2C%2059%2C%2090%2C%20120%2C%20151%2C%20181%2C%20212%2C%20243%2C%20273%2C%20304%2C%20334%5D%0A%20%20%20%20fig.update_xaxes(%0A%20%20%20%20%20%20%20%20tickvals%3D%5Bstart%20%2B%2014%20for%20start%20in%20month_starts%5D%2C%0A%20%20%20%20%20%20%20%20ticktext%3D%5B%22Jan%22%2C%20%22Feb%22%2C%20%22Mar%22%2C%20%22Apr%22%2C%20%22May%22%2C%20%22Jun%22%2C%20%22Jul%22%2C%20%22Aug%22%2C%20%22Sep%22%2C%20%22Oct%22%2C%20%22Nov%22%2C%20%22Dec%22%5D%2C%0A%20%20%20%20%20%20%20%20range%3D%5B0%2C%20365%5D%2C%0A%20%20%20%20)%0A%20%20%20%20fig.update_yaxes(categoryorder%3D%22array%22%2C%20categoryarray%3Dlist(reversed(lanes)))%0A%20%20%20%20fig.add_vline(x%3Dday_number(%222026-04-01%22)%20%2B%2014%2C%20line_dash%3D%22dot%22%2C%20line_color%3D%22%23E45756%22%2C%20opacity%3D0.5)%0A%20%20%20%20fig.update_layout(bargap%3D0.45)%0A%20%20%20%20styled%20%3D%20style_figure(fig%2C%20%22Trips%2C%20teaching%2C%20and%20talks%20across%202026%22%2C%20height%3D380)%0A%20%20%20%20styled.update_layout(hovermode%3D%22closest%22)%0A%20%20%20%20return%20styled%0A%0Atimeline_fig%20%3D%20build_timeline()%0Atimeline_fig</marimo-cell-code>
+</marimo-island>
+</div>
