@@ -1,0 +1,444 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "marimo",
+#     "plotly",
+# ]
+# ///
+"""Interactive charts for the post "2026 in numbers".
+
+Every figure here comes from the verified counts in the post: blog posts and
+public GitHub contributions by month, Orangetheory classes booked by month,
+audiobooks bought on Libro.fm, and the dated trips, teaching sessions, talks,
+and panel across the year. Counts run from January 1 to December 17, 2026,
+except gym bookings, which run through December 16. The ski trip on
+December 23 to 26 is still ahead.
+"""
+
+import marimo
+
+__generated_with = "0.25.2"
+app = marimo.App(width="medium")
+
+
+@app.cell(hide_code=True)
+def imports():
+    import marimo as mo
+    import plotly.graph_objects as go
+    from plotly.subplots import make_subplots
+
+    return go, make_subplots, mo
+
+
+@app.cell(hide_code=True)
+def year_data():
+    months = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+    ]
+    posts_by_month = [5, 2, 6, 2, 4, 7, 7, 2, 5, 5, 2, 2]
+    github_by_month = [831, 285, 338, 132, 605, 465, 484, 464, 976, 1042, 1699, 611]
+    gym_months = ["Aug", "Sep", "Oct", "Nov", "Dec"]
+    gym_booked_by_month = [6, 12, 13, 9, 7]
+    audiobooks = [
+        ("2026-01-08", "Make It Stick"),
+        ("2026-01-08", "Grit"),
+        ("2026-03-02", "Strong Ground"),
+        ("2026-03-09", "Where Good Ideas Come From"),
+        ("2026-03-13", "Mastery"),
+        ("2026-03-13", "Essentialism"),
+        ("2026-05-10", "Effortless"),
+        ("2026-05-19", "Designing Your Life"),
+        ("2026-07-07", "The Code Breaker"),
+        ("2026-07-26", "Auctions"),
+        ("2026-08-12", "Who Not How"),
+        ("2026-08-29", "Co-Existence"),
+        ("2026-11-24", "AI Native"),
+    ]
+    # (start, end, label, category). Trips end on their last day.
+    year_events = [
+        ("2026-02-03", "2026-02-03", "KASBP Boston talk", "Talk or panel"),
+        (
+            "2026-04-03",
+            "2026-04-03",
+            "Agent-Assisted Data Science workshop (SciPy fundraiser)",
+            "Teaching",
+        ),
+        ("2026-04-16", "2026-04-24", "London, family vacation", "Family trip"),
+        ("2026-04-28", "2026-04-28", "ODSC East workshop", "Teaching"),
+        ("2026-05-19", "2026-05-19", "Bio-IT World workshop W2", "Teaching"),
+        ("2026-06-03", "2026-06-03", "Festival of Genomics workshop", "Teaching"),
+        ("2026-06-10", "2026-06-10", "Data-Driven Pharma East talk", "Talk or panel"),
+        ("2026-06-17", "2026-06-19", "Camping in Epsom, NH", "Family trip"),
+        ("2026-07-12", "2026-07-19", "SciPy 2026, Minneapolis", "Work trip"),
+        (
+            "2026-07-13",
+            "2026-07-13",
+            "SciPy tutorial: Building a Deep Research Agent",
+            "Teaching",
+        ),
+        (
+            "2026-07-14",
+            "2026-07-14",
+            "SciPy tutorial: Network Analysis Made Simple",
+            "Teaching",
+        ),
+        ("2026-07-17", "2026-07-17", "SciPy talk: canvas-chat", "Talk or panel"),
+        ("2026-08-24", "2026-08-27", "White Mountains vacation", "Family trip"),
+        ("2026-09-14", "2026-09-17", "KENX AI in GxP, Raleigh", "Work trip"),
+        (
+            "2026-09-18",
+            "2026-09-18",
+            "UMass Chan bootcamp: How AI actually works",
+            "Teaching",
+        ),
+        (
+            "2026-10-02",
+            "2026-10-02",
+            "UMass Chan bootcamp: research copilot demo",
+            "Teaching",
+        ),
+        ("2026-10-24", "2026-10-25", "Church fall camp, Plainfield, NH", "Family trip"),
+        (
+            "2026-10-28",
+            "2026-10-28",
+            "AI Drug Discovery & Development Summit talk",
+            "Talk or panel",
+        ),
+        (
+            "2026-11-05",
+            "2026-11-05",
+            "NAAAP Boston Leadership Summit panel",
+            "Talk or panel",
+        ),
+        (
+            "2026-11-17",
+            "2026-11-21",
+            "San Francisco collaboration, then snake_case in Austin",
+            "Work trip",
+        ),
+        ("2026-11-26", "2026-12-01", "Thanksgiving in San Diego", "Family trip"),
+        (
+            "2026-12-23",
+            "2026-12-26",
+            "Ski trip with Luke's family (upcoming)",
+            "Family trip",
+        ),
+    ]
+    colours = {
+        "posts": "#4C78A8",
+        "github": "#F58518",
+        "gym": "#E45756",
+        "audiobooks": "#72B7B2",
+        "Family trip": "#54A24B",
+        "Work trip": "#4C78A8",
+        "Teaching": "#B279A2",
+        "Talk or panel": "#EECA3B",
+    }
+    return (
+        audiobooks,
+        colours,
+        github_by_month,
+        gym_booked_by_month,
+        gym_months,
+        months,
+        posts_by_month,
+        year_events,
+    )
+
+
+@app.cell(hide_code=True)
+def chart_helpers(go):
+    def style_figure(fig, title, height=420):
+        fig.update_layout(
+            title=title,
+            template="plotly_white",
+            height=height,
+            margin=dict(l=50, r=30, t=70, b=40),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
+            hovermode="x unified",
+        )
+        return fig
+
+    def april_marker(fig, label):
+        fig.add_vrect(
+            x0=-0.5 + 3,
+            x1=0.5 + 3,
+            fillcolor="#E45756",
+            opacity=0.08,
+            line_width=0,
+            annotation_text=label,
+            annotation_position="top left",
+        )
+        return fig
+
+    return april_marker, style_figure
+
+
+@app.cell(hide_code=True)
+def rhythm_controls(mo):
+    rhythm_view = mo.ui.radio(
+        options=["Side by side", "Blog posts", "GitHub contributions"],
+        value="Side by side",
+        label="Show:",
+        inline=True,
+    )
+    return (rhythm_view,)
+
+
+@app.cell(hide_code=True)
+def rhythm_chart(
+    april_marker,
+    colours,
+    github_by_month,
+    go,
+    make_subplots,
+    months,
+    posts_by_month,
+    rhythm_view,
+    style_figure,
+):
+    def build_rhythm(view):
+        posts_trace = go.Bar(
+            x=months,
+            y=posts_by_month,
+            name="Blog posts",
+            marker_color=colours["posts"],
+            hovertemplate="%{x}: %{y} posts<extra></extra>",
+        )
+        github_trace = go.Bar(
+            x=months,
+            y=github_by_month,
+            name="Public GitHub contributions",
+            marker_color=colours["github"],
+            hovertemplate="%{x}: %{y} contributions<extra></extra>",
+        )
+        if view == "Blog posts":
+            fig = go.Figure(posts_trace)
+            fig.update_yaxes(title_text="Posts published")
+            return style_figure(
+                april_marker(fig, "April"), "Blog posts published each month"
+            )
+        if view == "GitHub contributions":
+            fig = go.Figure(github_trace)
+            fig.update_yaxes(title_text="Public contributions")
+            return style_figure(
+                april_marker(fig, "April"), "Public GitHub contributions each month"
+            )
+        fig = make_subplots(
+            rows=2,
+            cols=1,
+            shared_xaxes=True,
+            vertical_spacing=0.08,
+            subplot_titles=("Blog posts published", "Public GitHub contributions"),
+        )
+        fig.add_trace(posts_trace, row=1, col=1)
+        fig.add_trace(github_trace, row=2, col=1)
+        fig.update_xaxes(categoryorder="array", categoryarray=months)
+        april_marker(fig, "April burnout")
+        return style_figure(fig, "Writing and code across 2026", height=560)
+
+    rhythm_fig = build_rhythm(rhythm_view.value)
+    return (rhythm_fig,)
+
+
+@app.cell(hide_code=True)
+def rhythm_widget(mo, rhythm_fig, rhythm_view):
+    mo.vstack([rhythm_view, rhythm_fig])
+    return
+
+
+@app.cell(hide_code=True)
+def timeline_chart(colours, go, style_figure, year_events):
+    def day_number(iso_date):
+        import datetime
+
+        return (datetime.date.fromisoformat(iso_date) - datetime.date(2026, 1, 1)).days
+
+    def build_timeline():
+        lanes = ["Family trip", "Work trip", "Teaching", "Talk or panel"]
+        fig = go.Figure()
+        for lane in lanes:
+            events = [event for event in year_events if event[3] == lane]
+            starts = [day_number(event[0]) for event in events]
+            lengths = [
+                max(day_number(event[1]) - day_number(event[0]) + 1, 0)
+                for event in events
+            ]
+            spans = [
+                event[3] == "Family trip" or event[3] == "Work trip" for event in events
+            ]
+            fig.add_trace(
+                go.Bar(
+                    x=[length if span else 0 for length, span in zip(lengths, spans)],
+                    y=[lane] * len(events),
+                    base=starts,
+                    orientation="h",
+                    marker_color=colours[lane],
+                    name=lane,
+                    customdata=[[event[2], event[0], event[1]] for event in events],
+                    hovertemplate=(
+                        "%{customdata[0]}<br>%{customdata[1]} to "
+                        "%{customdata[2]}<extra></extra>"
+                    ),
+                    showlegend=False,
+                )
+            )
+            points = [
+                event for event in events if event[3] in ("Teaching", "Talk or panel")
+            ]
+            if points:
+                fig.add_trace(
+                    go.Scatter(
+                        x=[day_number(event[0]) + 0.5 for event in points],
+                        y=[lane] * len(points),
+                        mode="markers",
+                        marker=dict(
+                            size=13,
+                            color=colours[lane],
+                            line=dict(width=1, color="white"),
+                        ),
+                        customdata=[[event[2], event[0]] for event in points],
+                        hovertemplate="%{customdata[0]}<br>%{customdata[1]}<extra></extra>",
+                        showlegend=False,
+                    )
+                )
+        month_starts = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
+        fig.update_xaxes(
+            tickvals=[start + 14 for start in month_starts],
+            ticktext=[
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun",
+                "Jul",
+                "Aug",
+                "Sep",
+                "Oct",
+                "Nov",
+                "Dec",
+            ],
+            range=[0, 365],
+        )
+        fig.update_yaxes(categoryorder="array", categoryarray=list(reversed(lanes)))
+        fig.add_vline(
+            x=day_number("2026-04-01") + 14,
+            line_dash="dot",
+            line_color="#E45756",
+            opacity=0.5,
+        )
+        fig.update_layout(bargap=0.45)
+        styled = style_figure(fig, "Trips, teaching, and talks across 2026", height=380)
+        styled.update_layout(hovermode="closest")
+        return styled
+
+    timeline_fig = build_timeline()
+    timeline_fig
+    return
+
+
+@app.cell(hide_code=True)
+def gym_audiobooks_chart(
+    audiobooks,
+    colours,
+    go,
+    gym_booked_by_month,
+    gym_months,
+    make_subplots,
+    months,
+    style_figure,
+):
+    def build_habits():
+        def audiobook_counts():
+            counts = {month: 0 for month in months}
+            names = {month: [] for month in months}
+            lookup = dict(
+                zip(
+                    [
+                        "01",
+                        "02",
+                        "03",
+                        "04",
+                        "05",
+                        "06",
+                        "07",
+                        "08",
+                        "09",
+                        "10",
+                        "11",
+                        "12",
+                    ],
+                    months,
+                )
+            )
+            for date, title in audiobooks:
+                month = lookup[date[5:7]]
+                counts[month] += 1
+                names[month].append(title)
+            return [counts[month] for month in months], [
+                "<br>".join(names[month]) or "None" for month in months
+            ]
+
+        book_counts, book_names = audiobook_counts()
+        fig = make_subplots(
+            rows=2,
+            cols=1,
+            shared_xaxes=True,
+            vertical_spacing=0.1,
+            subplot_titles=(
+                "Audiobooks bought on Libro.fm",
+                "Orangetheory classes booked",
+            ),
+        )
+        fig.add_trace(
+            go.Bar(
+                x=months,
+                y=book_counts,
+                marker_color=colours["audiobooks"],
+                customdata=book_names,
+                hovertemplate="%{x}: %{y}<br>%{customdata}<extra></extra>",
+                name="Audiobooks",
+            ),
+            row=1,
+            col=1,
+        )
+        fig.add_trace(
+            go.Bar(
+                x=gym_months,
+                y=gym_booked_by_month,
+                marker_color=colours["gym"],
+                hovertemplate="%{x}: %{y} classes booked<extra></extra>",
+                name="Gym classes booked",
+            ),
+            row=2,
+            col=1,
+        )
+        fig.add_vline(
+            x=7.5,
+            line_dash="dot",
+            line_color=colours["gym"],
+            annotation_text="First class, Aug 17",
+            annotation_position="top left",
+        )
+        fig.update_xaxes(categoryorder="array", categoryarray=months)
+        fig.update_layout(showlegend=False)
+        return style_figure(fig, "Listening and training across 2026", height=540)
+
+    build_habits()
+    return
+
+
+if __name__ == "__main__":
+    app.run()

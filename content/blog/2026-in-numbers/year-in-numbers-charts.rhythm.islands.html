@@ -1,0 +1,45 @@
+<div class="marimo-islands-host marimo-islands-part">
+<p class="marimo-islands-status">Loading the interactive widget. It runs Python in your browser, so the first one can take a little while...</p>
+<script>
+(function () {
+  var script = document.currentScript;
+  var host = script && script.closest(".marimo-islands-host");
+  if (!host) return;
+  function rendered() {
+    // The islands runtime swaps each stub's <marimo-cell-output> for a
+    // rendered ".output" block once Pyodide has run the cell.
+    var outputs = host.querySelectorAll("marimo-island .output");
+    for (var i = 0; i < outputs.length; i++) {
+      if (outputs[i].children.length > 0) return true;
+    }
+    return false;
+  }
+  function settle() {
+    if (!rendered()) return;
+    var status = host.querySelector(".marimo-islands-status");
+    if (status) status.remove();
+    clearInterval(timer);
+  }
+  var timer = setInterval(settle, 300);
+  settle();
+})();
+</script>
+<marimo-island
+    data-app-id="main"
+    data-cell-id="bkHC"
+    data-reactive="true"
+>
+    <marimo-cell-output>
+    </marimo-cell-output>
+    <marimo-cell-code hidden>rhythm_view%20%3D%20mo.ui.radio(%0A%20%20%20%20options%3D%5B%22Side%20by%20side%22%2C%20%22Blog%20posts%22%2C%20%22GitHub%20contributions%22%5D%2C%0A%20%20%20%20value%3D%22Side%20by%20side%22%2C%0A%20%20%20%20label%3D%22Show%3A%22%2C%0A%20%20%20%20inline%3DTrue%2C%0A)</marimo-cell-code>
+</marimo-island>
+<marimo-island
+    data-app-id="main"
+    data-cell-id="PKri"
+    data-reactive="true"
+>
+    <marimo-cell-output>
+    </marimo-cell-output>
+    <marimo-cell-code hidden>mo.vstack(%5Brhythm_view%2C%20rhythm_fig%5D)</marimo-cell-code>
+</marimo-island>
+</div>
