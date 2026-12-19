@@ -327,94 +327,136 @@ def rhythm_widget(mo, rhythm_fig, rhythm_view):
 
 @app.cell(hide_code=True)
 def timeline_chart(colours, go, style_figure, year_events):
-    def day_number(iso_date):
+    def build_calendar():
         import datetime
 
-        return (datetime.date.fromisoformat(iso_date) - datetime.date(2026, 1, 1)).days
+        day = datetime.timedelta(days=1)
+        year_start = datetime.date(2026, 1, 1)
+        year_end = datetime.date(2026, 12, 31)
+        # Weeks run Sunday to Saturday, like GitHub's contribution graph.
+        grid_start = year_start - datetime.timedelta(
+            days=(year_start.weekday() + 1) % 7
+        )
+        categories = ["Family trip", "Work trip", "Teaching", "Talk or panel"]
+        priority = ["Family trip", "Work trip", "Talk or panel", "Teaching"]
+        quiet_colour = "#ebedf0"
 
-    def build_timeline():
-        lanes = ["Family trip", "Work trip", "Teaching", "Talk or panel"]
-        fig = go.Figure()
-        for lane in lanes:
-            events = [event for event in year_events if event[3] == lane]
-            starts = [day_number(event[0]) for event in events]
-            lengths = [
-                max(day_number(event[1]) - day_number(event[0]) + 1, 0)
-                for event in events
-            ]
-            spans = [
-                event[3] == "Family trip" or event[3] == "Work trip" for event in events
-            ]
+        events_by_day = {}
+        for start, end, label, category in year_events:
+            current = datetime.date.fromisoformat(start)
+            last = datetime.date.fromisoformat(end)
+            while current <= last:
+                events_by_day.setdefault(current, []).append((label, category))
+                current += day
+
+        weeks = (year_end - grid_start).days // 7 + 1
+        codes = {name: index + 1 for index, name in enumerate(categories)}
+        z_rows = [[] for row in range(7)]
+        text_rows = [[] for row in range(7)]
+        for week in range(weeks):
+            for row in range(7):
+                date = grid_start + datetime.timedelta(days=week * 7 + row)
+                if date < year_start or date > year_end:
+                    z_rows[row].append(None)
+                    text_rows[row].append("")
+                    continue
+                events = events_by_day.get(date, [])
+                if events:
+                    top = max(
+                        (category for label, category in events), key=priority.index
+                    )
+                    z_rows[row].append(codes[top])
+                    details = "<br>".join(
+                        label + " (" + category.lower() + ")"
+                        for label, category in events
+                    )
+                else:
+                    z_rows[row].append(0)
+                    details = "No trip, teaching, or talk"
+                text_rows[row].append(
+                    date.strftime("%A, %B ") + str(date.day) + "<br>" + details
+                )
+
+        steps = len(categories) + 1
+        palette = [quiet_colour] + [colours[name] for name in categories]
+        colorscale = []
+        for index, colour in enumerate(palette):
+            colorscale.append([index / steps, colour])
+            colorscale.append([(index + 1) / steps, colour])
+
+        fig = go.Figure(
+            go.Heatmap(
+                z=z_rows,
+                x=list(range(weeks)),
+                y=list(range(7)),
+                customdata=text_rows,
+                hovertemplate="%{customdata}<extra></extra>",
+                colorscale=colorscale,
+                zmin=-0.5,
+                zmax=steps - 0.5,
+                xgap=2,
+                ygap=2,
+                showscale=False,
+                hoverongaps=False,
+            )
+        )
+        for name in categories:
             fig.add_trace(
-                go.Bar(
-                    x=[length if span else 0 for length, span in zip(lengths, spans)],
-                    y=[lane] * len(events),
-                    base=starts,
-                    orientation="h",
-                    marker_color=colours[lane],
-                    name=lane,
-                    customdata=[[event[2], event[0], event[1]] for event in events],
-                    hovertemplate=(
-                        "%{customdata[0]}<br>%{customdata[1]} to "
-                        "%{customdata[2]}<extra></extra>"
-                    ),
-                    showlegend=False,
+                go.Scatter(
+                    x=[None],
+                    y=[None],
+                    mode="markers",
+                    marker=dict(size=12, color=colours[name], symbol="square"),
+                    name=name,
+                    hoverinfo="skip",
+                    showlegend=True,
                 )
             )
-            points = [
-                event for event in events if event[3] in ("Teaching", "Talk or panel")
-            ]
-            if points:
-                fig.add_trace(
-                    go.Scatter(
-                        x=[day_number(event[0]) + 0.5 for event in points],
-                        y=[lane] * len(points),
-                        mode="markers",
-                        marker=dict(
-                            size=13,
-                            color=colours[lane],
-                            line=dict(width=1, color="white"),
-                        ),
-                        customdata=[[event[2], event[0]] for event in points],
-                        hovertemplate="%{customdata[0]}<br>%{customdata[1]}<extra></extra>",
-                        showlegend=False,
-                    )
-                )
-        month_starts = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
+
+        month_ticks = []
+        month_labels = []
+        for month in range(1, 13):
+            first = datetime.date(2026, month, 1)
+            month_ticks.append((first - grid_start).days // 7)
+            month_labels.append(first.strftime("%b"))
         fig.update_xaxes(
-            tickvals=[start + 14 for start in month_starts],
-            ticktext=[
-                "Jan",
-                "Feb",
-                "Mar",
-                "Apr",
-                "May",
-                "Jun",
-                "Jul",
-                "Aug",
-                "Sep",
-                "Oct",
-                "Nov",
-                "Dec",
-            ],
-            range=[0, 365],
+            tickvals=month_ticks,
+            ticktext=month_labels,
+            showgrid=False,
+            zeroline=False,
+            side="top",
+            fixedrange=True,
         )
-        fig.update_yaxes(categoryorder="array", categoryarray=list(reversed(lanes)))
-        fig.add_vline(
-            x=day_number("2026-04-01") + 14,
-            line_dash="dot",
-            line_color="#E45756",
-            opacity=0.5,
+        fig.update_yaxes(
+            tickvals=[1, 3, 5],
+            ticktext=["Mon", "Wed", "Fri"],
+            autorange="reversed",
+            showgrid=False,
+            zeroline=False,
+            fixedrange=True,
         )
-        fig.update_layout(bargap=0.45)
         styled = style_figure(
-            fig, ("Trips, teaching,", "and talks in 2026"), height=380
+            fig, ("Trips, teaching,", "and talks in 2026"), height=270, top_margin=110
         )
-        styled.update_layout(hovermode="closest")
+        styled.update_layout(
+            hovermode="closest",
+            showlegend=True,
+            legend=dict(
+                orientation="h",
+                x=0.5,
+                xanchor="center",
+                y=-0.06,
+                yanchor="top",
+                font=dict(size=11),
+                itemsizing="constant",
+            ),
+            margin=dict(l=40, r=10, t=110, b=60),
+            plot_bgcolor="white",
+        )
         return styled
 
-    timeline_fig = build_timeline()
-    timeline_fig
+    calendar_fig = build_calendar()
+    calendar_fig
     return
 
 
