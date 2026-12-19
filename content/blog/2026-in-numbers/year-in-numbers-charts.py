@@ -175,7 +175,9 @@ def chart_helpers(go):
             y=1.0,
             xref="paper",
             yref="paper",
-            text=f"<b>{title}</b>",
+            text="<b>"
+            + ("<br>".join(title) if isinstance(title, tuple) else title)
+            + "</b>",
             showarrow=False,
             xanchor="left",
             yanchor="bottom",
@@ -210,6 +212,44 @@ def chart_helpers(go):
         return fig
 
     return april_marker, style_figure
+
+
+@app.cell(hide_code=True)
+def headline_cards(mo):
+    def headline_card(value, label, note):
+        note_html = (
+            f'<div style="font-size:0.8rem;color:#6b7280;margin-top:2px;">{note}</div>'
+            if note
+            else ""
+        )
+        return (
+            '<div style="border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;'
+            'background:#fafafa;min-width:0;">'
+            '<div style="font-size:1.9rem;font-weight:700;line-height:1.1;'
+            f'color:#1f2937;">{value}</div>'
+            f'<div style="font-size:0.9rem;color:#374151;margin-top:4px;">{label}</div>'
+            f"{note_html}"
+            "</div>"
+        )
+
+    cards = [
+        headline_card("49", "Blog posts", ""),
+        headline_card("7,932", "Public GitHub contributions", ""),
+        headline_card("6", "Family trips", "Including the ski trip on Dec 23"),
+        headline_card("9", "Conferences", "8 teaching sessions, 4 talks"),
+        headline_card("13", "Audiobooks bought", "On Libro.fm"),
+        headline_card("47", "Gym classes booked", "About 43 to 45 attended"),
+    ]
+    mo.Html(
+        "<style>"
+        ".yin-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));"
+        "gap:12px;margin:8px 0;}"
+        "@media (min-width:640px){.yin-cards{"
+        "grid-template-columns:repeat(3,minmax(0,1fr));}}"
+        "</style>"
+        '<div class="yin-cards">' + "".join(cards) + "</div>"
+    )
+    return
 
 
 @app.cell(hide_code=True)
@@ -253,12 +293,12 @@ def rhythm_chart(
         if view == "Blog posts":
             fig = go.Figure(posts_trace)
             fig.update_yaxes(title_text="Posts published", range=[0, 8.5])
-            styled = style_figure(fig, "Blog posts published each month")
+            styled = style_figure(fig, ("Blog posts", "published each month"))
             return april_marker(styled, "April burnout")
         if view == "GitHub contributions":
             fig = go.Figure(github_trace)
             fig.update_yaxes(title_text="Public contributions", range=[0, 2050])
-            styled = style_figure(fig, "GitHub contributions by month")
+            styled = style_figure(fig, ("GitHub contributions", "by month"))
             return april_marker(styled, "April burnout")
         fig = make_subplots(
             rows=2,
@@ -272,7 +312,7 @@ def rhythm_chart(
         fig.update_yaxes(range=[0, 8.5], row=1, col=1)
         fig.update_yaxes(range=[0, 2050], row=2, col=1)
         fig.update_xaxes(categoryorder="array", categoryarray=months)
-        styled = style_figure(fig, "Writing and code across 2026", height=600)
+        styled = style_figure(fig, ("Writing and code", "across 2026"), height=600)
         return april_marker(styled, "April burnout")
 
     rhythm_fig = build_rhythm(rhythm_view.value)
@@ -367,7 +407,9 @@ def timeline_chart(colours, go, style_figure, year_events):
             opacity=0.5,
         )
         fig.update_layout(bargap=0.45)
-        styled = style_figure(fig, "Trips, teaching, and talks in 2026", height=380)
+        styled = style_figure(
+            fig, ("Trips, teaching,", "and talks in 2026"), height=380
+        )
         styled.update_layout(hovermode="closest")
         return styled
 
@@ -423,7 +465,7 @@ def audiobooks_chart(audiobooks, colours, go, months, style_figure):
         fig.update_xaxes(categoryorder="array", categoryarray=months)
         fig.update_yaxes(title_text="Audiobooks bought", dtick=1)
         fig.update_layout(showlegend=False)
-        return style_figure(fig, "Audiobooks bought by month")
+        return style_figure(fig, ("Audiobooks bought", "by month"))
 
     build_audiobooks()
     return
@@ -452,7 +494,7 @@ def gym_chart(colours, go, gym_booked_by_month, months, style_figure):
             annotation_position="top left",
         )
         fig.update_layout(showlegend=False)
-        return style_figure(fig, "Orangetheory classes by month")
+        return style_figure(fig, ("Orangetheory classes", "by month"))
 
     build_gym()
     return
