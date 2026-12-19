@@ -350,59 +350,40 @@ def timeline_chart(colours, go, style_figure, year_events):
 
 
 @app.cell(hide_code=True)
-def gym_audiobooks_chart(
-    audiobooks,
-    colours,
-    go,
-    gym_booked_by_month,
-    gym_months,
-    make_subplots,
-    months,
-    style_figure,
-):
-    def build_habits():
-        def audiobook_counts():
-            counts = {month: 0 for month in months}
-            names = {month: [] for month in months}
-            lookup = dict(
-                zip(
-                    [
-                        "01",
-                        "02",
-                        "03",
-                        "04",
-                        "05",
-                        "06",
-                        "07",
-                        "08",
-                        "09",
-                        "10",
-                        "11",
-                        "12",
-                    ],
-                    months,
-                )
+def audiobooks_chart(audiobooks, colours, go, months, style_figure):
+    def audiobook_counts():
+        counts = {month: 0 for month in months}
+        names = {month: [] for month in months}
+        lookup = dict(
+            zip(
+                [
+                    "01",
+                    "02",
+                    "03",
+                    "04",
+                    "05",
+                    "06",
+                    "07",
+                    "08",
+                    "09",
+                    "10",
+                    "11",
+                    "12",
+                ],
+                months,
             )
-            for date, title in audiobooks:
-                month = lookup[date[5:7]]
-                counts[month] += 1
-                names[month].append(title)
-            return [counts[month] for month in months], [
-                "<br>".join(names[month]) or "None" for month in months
-            ]
-
-        book_counts, book_names = audiobook_counts()
-        fig = make_subplots(
-            rows=2,
-            cols=1,
-            shared_xaxes=True,
-            vertical_spacing=0.1,
-            subplot_titles=(
-                "Audiobooks bought on Libro.fm",
-                "Orangetheory classes booked",
-            ),
         )
-        fig.add_trace(
+        for date, title in audiobooks:
+            month = lookup[date[5:7]]
+            counts[month] += 1
+            names[month].append(title)
+        return [counts[month] for month in months], [
+            "<br>".join(names[month]) or "None" for month in months
+        ]
+
+    def build_audiobooks():
+        book_counts, book_names = audiobook_counts()
+        fig = go.Figure(
             go.Bar(
                 x=months,
                 y=book_counts,
@@ -410,33 +391,43 @@ def gym_audiobooks_chart(
                 customdata=book_names,
                 hovertemplate="%{x}: %{y}<br>%{customdata}<extra></extra>",
                 name="Audiobooks",
-            ),
-            row=1,
-            col=1,
+            )
         )
-        fig.add_trace(
+        fig.update_xaxes(categoryorder="array", categoryarray=months)
+        fig.update_yaxes(title_text="Audiobooks bought", dtick=1)
+        fig.update_layout(showlegend=False)
+        return style_figure(fig, "Audiobooks bought on Libro.fm each month")
+
+    build_audiobooks()
+    return
+
+
+@app.cell(hide_code=True)
+def gym_chart(colours, go, gym_booked_by_month, months, style_figure):
+    def build_gym():
+        booked = dict(zip(["Aug", "Sep", "Oct", "Nov", "Dec"], gym_booked_by_month))
+        fig = go.Figure(
             go.Bar(
-                x=gym_months,
-                y=gym_booked_by_month,
+                x=months,
+                y=[booked.get(month, 0) for month in months],
                 marker_color=colours["gym"],
                 hovertemplate="%{x}: %{y} classes booked<extra></extra>",
                 name="Gym classes booked",
-            ),
-            row=2,
-            col=1,
+            )
         )
+        fig.update_xaxes(categoryorder="array", categoryarray=months)
+        fig.update_yaxes(title_text="Classes booked")
         fig.add_vline(
-            x=7.5,
+            x=7,
             line_dash="dot",
             line_color=colours["gym"],
             annotation_text="First class, Aug 17",
             annotation_position="top left",
         )
-        fig.update_xaxes(categoryorder="array", categoryarray=months)
         fig.update_layout(showlegend=False)
-        return style_figure(fig, "Listening and training across 2026", height=540)
+        return style_figure(fig, "Orangetheory classes booked each month")
 
-    build_habits()
+    build_gym()
     return
 
 
