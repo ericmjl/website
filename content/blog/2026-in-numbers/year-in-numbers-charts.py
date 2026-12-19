@@ -326,7 +326,7 @@ def rhythm_widget(mo, rhythm_fig, rhythm_view):
 
 
 @app.cell(hide_code=True)
-def timeline_chart(colours, go, style_figure, year_events):
+def timeline_chart(colours, go, make_subplots, style_figure, year_events):
     def build_calendar():
         import datetime
 
@@ -384,22 +384,64 @@ def timeline_chart(colours, go, style_figure, year_events):
             colorscale.append([index / steps, colour])
             colorscale.append([(index + 1) / steps, colour])
 
-        fig = go.Figure(
-            go.Heatmap(
-                z=z_rows,
-                x=list(range(weeks)),
-                y=list(range(7)),
-                customdata=text_rows,
-                hovertemplate="%{customdata}<extra></extra>",
-                colorscale=colorscale,
-                zmin=-0.5,
-                zmax=steps - 0.5,
-                xgap=2,
-                ygap=2,
-                showscale=False,
-                hoverongaps=False,
+        # Two rows of about half a year each, so the tiles stay large on phones.
+        # The second row starts with the week that holds July 1.
+        split_week = (datetime.date(2026, 7, 1) - grid_start).days // 7
+        columns = max(split_week, weeks - split_week)
+        halves = [(0, split_week), (split_week, weeks)]
+
+        fig = make_subplots(rows=2, cols=1, vertical_spacing=0.2)
+        for part, (lo, hi) in enumerate(halves):
+            pad = columns - (hi - lo)
+            fig.add_trace(
+                go.Heatmap(
+                    z=[list(r[lo:hi]) + [None] * pad for r in z_rows],
+                    x=list(range(columns)),
+                    y=list(range(7)),
+                    customdata=[list(r[lo:hi]) + [""] * pad for r in text_rows],
+                    hovertemplate="%{customdata}<extra></extra>",
+                    colorscale=colorscale,
+                    zmin=-0.5,
+                    zmax=steps - 0.5,
+                    xgap=2,
+                    ygap=2,
+                    showscale=False,
+                    hoverongaps=False,
+                ),
+                row=part + 1,
+                col=1,
             )
-        )
+            ticks = []
+            labels = []
+            for month in range(1, 13):
+                first = datetime.date(2026, month, 1)
+                week = (first - grid_start).days // 7
+                if lo <= week < hi:
+                    ticks.append(week - lo)
+                    labels.append(first.strftime("%b"))
+            fig.update_xaxes(
+                tickvals=ticks,
+                ticktext=labels,
+                tickangle=0,
+                showgrid=False,
+                zeroline=False,
+                side="top",
+                fixedrange=True,
+                range=[-0.5, columns - 0.5],
+                row=part + 1,
+                col=1,
+            )
+            fig.update_yaxes(
+                tickvals=[1, 3, 5],
+                ticktext=["Mon", "Wed", "Fri"],
+                autorange="reversed",
+                showgrid=False,
+                zeroline=False,
+                fixedrange=True,
+                row=part + 1,
+                col=1,
+            )
+
         for name in categories:
             fig.add_trace(
                 go.Scatter(
@@ -410,49 +452,33 @@ def timeline_chart(colours, go, style_figure, year_events):
                     name=name,
                     hoverinfo="skip",
                     showlegend=True,
-                )
+                ),
+                row=2,
+                col=1,
             )
 
-        month_ticks = []
-        month_labels = []
-        for month in range(1, 13):
-            first = datetime.date(2026, month, 1)
-            month_ticks.append((first - grid_start).days // 7)
-            month_labels.append(first.strftime("%b"))
-        fig.update_xaxes(
-            tickvals=month_ticks,
-            ticktext=month_labels,
-            showgrid=False,
-            zeroline=False,
-            side="top",
-            fixedrange=True,
-        )
-        fig.update_yaxes(
-            tickvals=[1, 3, 5],
-            ticktext=["Mon", "Wed", "Fri"],
-            autorange="reversed",
-            showgrid=False,
-            zeroline=False,
-            fixedrange=True,
-        )
         styled = style_figure(
-            fig, ("Trips, teaching,", "and talks in 2026"), height=270, top_margin=110
+            fig, "Trips, teaching, and talks in 2026", height=400, top_margin=84
         )
         styled.update_layout(
             hovermode="closest",
             showlegend=True,
+            autosize=True,
+            width=None,
             legend=dict(
                 orientation="h",
                 x=0.5,
                 xanchor="center",
-                y=-0.06,
+                y=-0.03,
                 yanchor="top",
                 font=dict(size=11),
                 itemsizing="constant",
             ),
-            margin=dict(l=40, r=10, t=110, b=60),
+            margin=dict(l=40, r=10, t=84, b=64),
             plot_bgcolor="white",
         )
+        # 13 px keeps the one-line title inside the card on a 375 px phone.
+        styled.update_annotations(font=dict(size=13))
         return styled
 
     calendar_fig = build_calendar()

@@ -30,46 +30,6 @@ That was actually my second workshop in April. On April 3, I taught Agent-Assist
 
 <div class="marimo-islands" data-fragment="year-in-numbers-charts.timeline.islands.html"></div>
 
-<script>
-// Keep the calendar heatmap's day tiles square at any screen width.
-// The figure has 53 week columns and 7 day rows, with fixed margins.
-// Marimo draws each Plotly chart inside a shadow root, so look there too.
-(function () {
-  var weeks = 53;
-  var days = 7;
-  var sideMargins = 40 + 10;
-  var verticalMargins = 110 + 60;
-  function findHeatmaps(root, found) {
-    var nodes = root.querySelectorAll("*");
-    for (var i = 0; i < nodes.length; i++) {
-      if (nodes[i].shadowRoot) findHeatmaps(nodes[i].shadowRoot, found);
-      if (nodes[i].classList && nodes[i].classList.contains("heatmaplayer")) {
-        var plot = nodes[i].closest(".js-plotly-plot");
-        if (plot && found.indexOf(plot) === -1) found.push(plot);
-      }
-    }
-    return found;
-  }
-  function squareTiles() {
-    if (!window.Plotly) return;
-    var plots = findHeatmaps(document, []);
-    for (var i = 0; i < plots.length; i++) {
-      var plot = plots[i];
-      if (!plot.layout) continue;
-      var width = plot.clientWidth;
-      if (!width) continue;
-      var height = Math.round(verticalMargins + ((width - sideMargins) * days) / weeks);
-      if (Math.abs((plot.layout.height || 0) - height) > 1) {
-        window.Plotly.relayout(plot, { height: height });
-      }
-    }
-  }
-  setInterval(squareTiles, 500);
-  window.addEventListener("resize", squareTiles);
-  window.addEventListener("load", squareTiles);
-})();
-</script>
-
 My family and I took more trips this year, which helped me disconnect from work. We went camping in Epsom, NH, in June, vacationed in the White Mountains with the Chen family in August, and went to church fall camp in Plainfield, NH, in October. Over Thanksgiving, we were in San Diego with Luke's family. If I include the ski trip we have coming up with Luke's family on December 23 to 26, I count 6 personal trips.
 
 ## Writing about what I teach
