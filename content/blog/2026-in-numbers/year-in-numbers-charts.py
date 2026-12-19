@@ -159,27 +159,54 @@ def year_data():
 
 @app.cell(hide_code=True)
 def chart_helpers(go):
-    def style_figure(fig, title, height=420):
+    def style_figure(fig, title, height=420, top_margin=92):
+        # The title is an annotation in the top margin, on its own line under
+        # the modebar, so it never runs into the modebar on narrow screens.
         fig.update_layout(
-            title=title,
             template="plotly_white",
             height=height,
-            margin=dict(l=50, r=30, t=70, b=40),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
+            margin=dict(l=50, r=16, t=top_margin, b=40),
+            showlegend=False,
             hovermode="x unified",
+            autosize=True,
+        )
+        fig.add_annotation(
+            x=0.0,
+            y=1.0,
+            xref="paper",
+            yref="paper",
+            text=f"<b>{title}</b>",
+            showarrow=False,
+            xanchor="left",
+            yanchor="bottom",
+            yshift=34,
+            font=dict(size=15),
         )
         return fig
 
     def april_marker(fig, label):
+        # Shade April and label the band inside the plotting area, in the
+        # headroom above the tallest bar, so the label touches nothing else.
         fig.add_vrect(
             x0=-0.5 + 3,
             x1=0.5 + 3,
             fillcolor="#E45756",
             opacity=0.08,
             line_width=0,
-            annotation_text=label,
-            annotation_position="top left",
         )
+        rows = [1, 2] if len(fig.data) == 2 and fig.data[1].yaxis == "y2" else [1]
+        for row in rows:
+            axis_suffix = "" if row == 1 else str(row)
+            fig.add_annotation(
+                x="Apr",
+                y=0.97,
+                xref=f"x{axis_suffix}",
+                yref=f"y{axis_suffix} domain",
+                text=label,
+                showarrow=False,
+                yanchor="top",
+                font=dict(size=11, color="#B23A48"),
+            )
         return fig
 
     return april_marker, style_figure
@@ -225,28 +252,28 @@ def rhythm_chart(
         )
         if view == "Blog posts":
             fig = go.Figure(posts_trace)
-            fig.update_yaxes(title_text="Posts published")
-            return style_figure(
-                april_marker(fig, "April"), "Blog posts published each month"
-            )
+            fig.update_yaxes(title_text="Posts published", range=[0, 8.5])
+            styled = style_figure(fig, "Blog posts published each month")
+            return april_marker(styled, "April burnout")
         if view == "GitHub contributions":
             fig = go.Figure(github_trace)
-            fig.update_yaxes(title_text="Public contributions")
-            return style_figure(
-                april_marker(fig, "April"), "Public GitHub contributions each month"
-            )
+            fig.update_yaxes(title_text="Public contributions", range=[0, 2050])
+            styled = style_figure(fig, "GitHub contributions by month")
+            return april_marker(styled, "April burnout")
         fig = make_subplots(
             rows=2,
             cols=1,
             shared_xaxes=True,
-            vertical_spacing=0.08,
+            vertical_spacing=0.16,
             subplot_titles=("Blog posts published", "Public GitHub contributions"),
         )
         fig.add_trace(posts_trace, row=1, col=1)
         fig.add_trace(github_trace, row=2, col=1)
+        fig.update_yaxes(range=[0, 8.5], row=1, col=1)
+        fig.update_yaxes(range=[0, 2050], row=2, col=1)
         fig.update_xaxes(categoryorder="array", categoryarray=months)
-        april_marker(fig, "April burnout")
-        return style_figure(fig, "Writing and code across 2026", height=560)
+        styled = style_figure(fig, "Writing and code across 2026", height=600)
+        return april_marker(styled, "April burnout")
 
     rhythm_fig = build_rhythm(rhythm_view.value)
     return (rhythm_fig,)
@@ -340,7 +367,7 @@ def timeline_chart(colours, go, style_figure, year_events):
             opacity=0.5,
         )
         fig.update_layout(bargap=0.45)
-        styled = style_figure(fig, "Trips, teaching, and talks across 2026", height=380)
+        styled = style_figure(fig, "Trips, teaching, and talks in 2026", height=380)
         styled.update_layout(hovermode="closest")
         return styled
 
@@ -396,7 +423,7 @@ def audiobooks_chart(audiobooks, colours, go, months, style_figure):
         fig.update_xaxes(categoryorder="array", categoryarray=months)
         fig.update_yaxes(title_text="Audiobooks bought", dtick=1)
         fig.update_layout(showlegend=False)
-        return style_figure(fig, "Audiobooks bought on Libro.fm each month")
+        return style_figure(fig, "Audiobooks bought by month")
 
     build_audiobooks()
     return
@@ -416,16 +443,16 @@ def gym_chart(colours, go, gym_booked_by_month, months, style_figure):
             )
         )
         fig.update_xaxes(categoryorder="array", categoryarray=months)
-        fig.update_yaxes(title_text="Classes booked")
+        fig.update_yaxes(title_text="Classes booked", range=[0, 17])
         fig.add_vline(
-            x=7,
+            x=6.5,
             line_dash="dot",
             line_color=colours["gym"],
-            annotation_text="First class, Aug 17",
+            annotation_text="First class,<br>Aug 17",
             annotation_position="top left",
         )
         fig.update_layout(showlegend=False)
-        return style_figure(fig, "Orangetheory classes booked each month")
+        return style_figure(fig, "Orangetheory classes by month")
 
     build_gym()
     return
