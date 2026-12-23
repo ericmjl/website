@@ -4,17 +4,23 @@ author: Eric J. Ma
 ---
 body:
 
-We're at the end of the year, and I wanted to look back on what 2026 was like. I'm a data scientist. I need to know my numbers.
+We're at the end of the year, and I wanted to look back on what 2026 was like. In true data scientist fashion, I decided to review my year with numbers first.
 
-So I decided to count my activities: the blog posts I wrote, my public GitHub contributions, the trips I took, the conferences I went to (including the ones where I taught or spoke), the audiobooks I bought, and the gym classes I booked. Those counts are my starting point.
+## Key Numbers
 
-Unless otherwise indicated, I've counted everything from January 1 through December 17.
+Let's start with the headline numbers:
 
 <div class="marimo-islands" data-fragment="year-in-numbers-charts.headlines.islands.html"></div>
 
-I published as many blog posts in April, the month I went through burnout, as I did in November, my busiest month of the year on GitHub. Two apiece!
+I'm counting everything from 1 January through to today's publish date.
 
-Now, how different were those two months? To find out, I plotted my blog posts and public GitHub contributions by month.
+For those who have been reading, this year I went through a period of burnout in April. That month also turns out to be a turning point in my thinking for the year. As such, you'll see a marker for April in quite a few charts below.
+
+## Blog Posts
+
+Let's start with the number of blog posts: I published as many blog posts in April, the month I went through burnout, as I did in November, my busiest month of the year on GitHub. Two apiece!
+
+But how different were those two months? To find out, I plotted my blog posts and public GitHub contributions by month.
 
 <div class="marimo-islands" data-fragment="year-in-numbers-charts.rhythm.islands.html"></div>
 
@@ -22,33 +28,27 @@ I made 132 public contributions on GitHub in April, the fewest of any month this
 
 Now, if you look at the dates of the 2 posts in April, you can see the break I took from blogging too. I published them on [April 4](https://ericmjl.github.io/blog/2026/4/4/calibration-is-synchronizing-feedback-loops-with-neural-throughput/) and [April 8](https://ericmjl.github.io/blog/2026/4/8/benchmarking-llms-with-marimo-pair/). The next time I published anything here was on May 2, when I wrote [How I Recognized and Handled AI Burnout](https://ericmjl.github.io/blog/2026/5/2/how-i-recognized-and-handled-ai-burnout/).
 
-## What happened between April 8 and May 2?
+## Trips, talks, and teaching
 
-For one, my family and I went to London with our extended family from April 16 to 24. Four days after we got back, on April 28, I taught "How to Do Agentic Data Science" at [ODSC East](https://www.odsc.com/boston).
+If you look at the chart below, you'll notice that I had very few engagements in the first quarter of the year. I was locked in at work, but I wasn't getting inspiration from outside of work. After all, I had just taken over a second team in February. It was also at a time when I was locked in with the use of AI at home and at work, and I found myself addicted to the speed at which I could make things happen. Both likely contributed massively to the factors at work that led up to my burnout.
 
-That was actually my second workshop in April. On April 3, I taught Agent-Assisted Data Science as a fundraiser for the [SciPy](https://conference.scipy.org) Financial Aid Program. You can see the two workshops on either side of our London trip below. (Hover over each trip, teaching session or talk for the details.)
+Thankfully, fortuitously, my wife had long planned a trip to London from April 16 to 24. In my recollection, disconnecting from work completely (I did not even bring my work phone) helped me reset my head. Playing retro computer games with my oldest daughter while in the basement exhibition of the British Museum felt sooooooo good to have her see a glimpse of my childhood days.
+
+Four days after we got back, on April 28, I taught "How to Do Agentic Data Science" at [ODSC East](https://www.odsc.com/boston). That was actually my second workshop in April. Earlier on April 3, I taught Agent-Assisted Data Science as a fundraiser for the [SciPy](https://conference.scipy.org) Financial Aid Program.
 
 <div class="marimo-islands" data-fragment="year-in-numbers-charts.timeline.islands.html"></div>
 
-My family and I took more trips this year, which helped me disconnect from work. We went camping in Epsom, NH, in June, vacationed in the White Mountains with the Chen family in August, and went to church fall camp in Plainfield, NH, in October. Over Thanksgiving, we were in San Diego with Luke's family. If I include the ski trip we have coming up with Luke's family on December 23 to 26, I count 6 personal trips.
+We took way more family trips this year than before, which helped me disconnect from work. We went camping in Epsom, NH, in June, vacationed in the White Mountains with the Chen family in August, and went to our church fall camp in Plainfield, NH, in October. Over Thanksgiving, we were in San Diego with the Chen family. If I include the ski trip we have coming up with the Chen family on December 23 to 26, I count 6 personal trips throughout the year, not including my practice of taking a "goof-off Friday" every other week where I just goof off outside of work (mostly doing agentic explorations).
 
-## Writing about what I teach
+## Teaching, talking, and writing again
 
-Two of my 4 posts in May were about conferences where I taught workshops. One was my [ODSC East conference report](https://ericmjl.github.io/blog/2026/5/10/odsc-east-2026-zeitgeist/). The other came out of a workshop that [Jackie Valeri](https://jackievaleri.github.io/) and I taught at [Bio-IT World](https://www.bio-itworldexpo.com/) on May 19. On May 27, I published [my reflections on standardizing how we do data science](https://ericmjl.github.io/blog/2026/5/27/reflections-from-bioit-world-workshop-standardization-is-worth-the-effort/).
+Getting back out to teach and talk gave me the outside inspiration I had been missing in the first quarter, and it showed up right away in my writing. Two of my 4 blog posts in May came straight out of conferences where I taught workshops: my [ODSC East conference report](https://ericmjl.github.io/blog/2026/5/10/odsc-east-2026-zeitgeist/), and [my reflections on standardizing data science ways of working](https://ericmjl.github.io/blog/2026/5/27/reflections-from-bioit-world-workshop-standardization-is-worth-the-effort/) after teaching at [Bio-IT World](https://www.bio-itworldexpo.com/) with [Jackie Valeri](https://jackievaleri.github.io/).
 
-On June 3, I taught [Skill-Amplified AI for Biological Data: From Mindset to Debugging](https://festivalofgenomics.com/boston/fog-boston-2026-agenda/workshop-skill-amplified-ai-biological-data-mindset-debugging) at the [Festival of Genomics](https://festivalofgenomics.com/boston/). In July, I got to teach two tutorials on consecutive days at SciPy in Minneapolis! On July 13, [Ben Batorsky](https://github.com/bpben) and I taught "Building a Deep Research Agent" together. The next day I taught "Network Analysis Made Simple."
+That rhythm carried into my two busiest writing months of the year. I published 7 posts in June and 7 more in July (out of 49 total, compared with 54 in 2025), clustered right around teaching [Skill-Amplified AI for Biological Data](https://festivalofgenomics.com/boston/fog-boston-2026-agenda/workshop-skill-amplified-ai-biological-data-mindset-debugging) at the [Festival of Genomics](https://festivalofgenomics.com/boston/) and two back-to-back SciPy tutorials in Minneapolis, one with [Ben Batorsky](https://github.com/bpben) on building a deep research agent and one on network analysis. In July alone, 6 of my 7 posts went up *after* my SciPy talk on [canvas-chat](https://github.com/ericmjl/canvas-chat).
 
-June and July were also my two busiest months on the blog. I published 7 posts each month, out of 49 this year (compared with 54 in 2025). By June 17, the day we went camping, I'd published all 7 posts for June. In July, I published 6 of the 7 *after* July 17, the day I gave my SciPy talk on [canvas-chat](https://github.com/ericmjl/canvas-chat).
+Across the whole year, I taught 8 sessions, wrapping up with two fall sessions at the [AI for Bioinformatics Bootcamp](https://github.com/UMMS-Biocore/ai-for-bioinformatics-bootcamp) at UMass Chan (for which I also built a [lesson on predicting the next token](https://github.com/ericmjl/next-token)). Teaching so much this year also led [Dan Chen](https://chendaniely.github.io/) and me to start the [Learn Anything retreat](https://ericmjl.github.io/blog/2026/8/30/learning-how-to-learn-anything-together-in-the-age-of-ai/), with our first cohort meeting in February 2027.
 
-Counting the two SciPy tutorials separately, I taught 8 sessions this year. I taught the last two at the [AI for Bioinformatics Bootcamp](https://github.com/UMMS-Biocore/ai-for-bioinformatics-bootcamp) at UMass Chan. One of my side projects was a [lesson on predicting the next token](https://github.com/ericmjl/next-token) for the bootcamp. On September 18 I taught "How AI actually works," and on October 2 I demoed a research copilot.
-
-This year, [Dan Chen](https://chendaniely.github.io/) and I also started the [Learn Anything retreat](https://ericmjl.github.io/blog/2026/8/30/learning-how-to-learn-anything-together-in-the-age-of-ai/). Our first cohort will meet in February 2027!
-
-Dan and I did the Agents and Engineers Podcast together, one of 3 podcasts I did this year along with the ODSC AiX Podcast and Vanishing Gradients.
-
-Of the 9 conferences I went to, I spoke or taught at 7. In addition to my talk at SciPy, I gave talks at [KASBP](https://kasbp.org/) Boston, [Data-Driven Pharma East](https://www.linkedin.com/company/datadrivenpharma/), and the AI Drug Discovery & Development Summit, for a total of 4. I also sat on one panel, "Leading Through the AI Frontier," at the NAAAP Boston Leadership Summit on November 5.
-
-What did I do at the other two conferences? In September, I went to the [KENX](https://kenx.org/) [AI in GxP conference](https://ericmjl.github.io/blog/2026/9/21/ai-in-gxp-conference/) in Raleigh as an attendee. In November, after a collaboration in San Francisco, I flew to Austin for [snake_case](https://opensource.posit.co/events/snake-case-2026) to hack!
+Beyond teaching, I went to 9 conferences in all, speaking or teaching at 7 of them (including talks at [KASBP](https://kasbp.org/) Boston, [Data-Driven Pharma East](https://www.linkedin.com/company/datadrivenpharma/), and the AI Drug Discovery & Development Summit), sitting on a panel at the NAAAP Boston Leadership Summit, and recording 3 podcasts (ODSC AiX, Vanishing Gradients, and Agents and Engineers with Dan). At the other two conferences, I got to just absorb and build: attending [KENX](https://kenx.org/) [AI in GxP](https://ericmjl.github.io/blog/2026/9/21/ai-in-gxp-conference/) in Raleigh, and hacking at [snake_case](https://opensource.posit.co/events/snake-case-2026) in Austin after a collaboration in San Francisco.
 
 ## Productive distractions
 
@@ -61,31 +61,38 @@ Those projects partly explain why my public GitHub contributions more than doubl
 All in, I made 7,932 public contributions on GitHub across 331 days. I created 41 public repos and opened 572 public pull requests, of which 526 were merged.
 
 
+## Tokens
+
+All of those side projects and background agents used tokens, so I wanted to know how many I used across the whole year. Adding up Z.ai's billing exports for June 1 to December 21, OpenRouter's 2026 activity dashboard, and my local logs for Ollama, Claude Code, Codex, OpenCode, and local models (counting each session only once), I get at least 37.2 billion tokens in 2026.
+
+<div class="marimo-islands" data-fragment="year-in-numbers-charts.tokens.islands.html"></div>
+
+Z.ai accounts for 29.10 billion of those tokens, and 27.13 billion of that is prompt cache reads, which are the parts of earlier prompts that the model reads again from its cache. The 37.2 billion is a lower bound, because Z.ai's billing exports only go back to June, and the ChatGPT and Claude web and desktop apps don't keep token counts that I could include.
+
+In my local logs, the projects with the most tokens were the knowledge-graph and autolearn automation on my GB10, Learn Anything (including Sage), and Boss AI in my personal knowledge vault. I also spent tokens on [`canvas-chat`](https://github.com/ericmjl/canvas-chat), this website, and smaller projects like math games for my kids and shortmail.
+
+
 ## Audiobooks
 
-If you asked me how many audiobooks I listened to this year, the number I can give you is how many I *bought* on [Libro.fm](https://libro.fm).
+Away from the keyboard, most of my reading this year happened on my bike commute to and from work. I bought 13 audiobooks on [Libro.fm](https://libro.fm) in 2026 (bringing my library to 73 books over 2,183 days as a listener), including four in March alone.
 
 <div class="marimo-islands" data-fragment="year-in-numbers-charts.audiobooks.islands.html"></div>
 
-I bought 13 audiobooks in 12 orders and used credits for all 13! Four of the books were in March alone, including [Where Good Ideas Come From](https://libro.fm/audiobooks/9781101403860-where-good-ideas-come-from). (Hover over the bars to see the titles.) According to Libro.fm, I've been a listener for 2,183 days now and have 73 books in my library.
+[Dan Martell](https://www.youtube.com/watch?v=XQt7ziXMyFI&t=270s) talks about not needing to read a whole book, just looking for the one idea that moves you forward. That's how these books worked for me: almost every one had a snippet I could apply in my life, most recently the Boss AI idea from Kai-Fu Lee's [AI-Native](https://libro.fm/audiobooks/9798217536993). (Hover over the bars above to see the titles.)
 
 ## Going to the gym
 
-With [Orangetheory](https://www.orangetheory.com/), I know how many classes I booked, and roughly how many I went to.
-
-<div class="marimo-islands" data-fragment="year-in-numbers-charts.gym.islands.html"></div>
-
-I booked 12 classes in September and 13 in October, my first two full months at Orangetheory. Of the 47 classes I booked through December 16, I went to about 43 to 45.
-
-Now, if you go back to [what I wrote on May 2](https://ericmjl.github.io/blog/2026/5/2/how-i-recognized-and-handled-ai-burnout/), here's item 3 on my list of symptoms when I went through burnout in April.
+When I went through burnout in April, item 3 on [my list of symptoms](https://ericmjl.github.io/blog/2026/5/2/how-i-recognized-and-handled-ai-burnout/) was:
 
 > A lack of desire to get out of bed
 
-On August 17, I went to my first Orangetheory class at 5 AM.
+For a while I thought I could design my own fitness routine, and it kind of worked, until I couldn't keep up with it on my own. I eventually realized I just needed someone to tell me exactly what to do and when, so I signed up for [Orangetheory Fitness](https://www.orangetheory.com/) near my place. On August 17, I went to my first class at 5 AM, and the gym gave me the impetus to wake up at 4:30 every morning.
 
-The gym gave me the impetus to wake up at 4:30 every morning.
+<div class="marimo-islands" data-fragment="year-in-numbers-charts.gym.islands.html"></div>
 
-I'll save my reflections on 2026 for a separate post on December 31.
+In September and October, my first two full months, I booked 12 and 13 classes. Through December 16, I went to about 43 to 45 of the 47 classes I booked.
+
+A lot of what got me back on track after April was structure I didn't have to design myself: a London trip my wife had long planned, and teaching and talking again. Later in the year I found the same thing at the gym, where someone at Orangetheory told me exactly what to do and when. Dan Martell talks about taking just the one idea you need from a book, so feel free to do that with this post (and skip my token counts). I'll write about how the year felt on December 31: 2026 went faster, and yet I experienced time slower.
 
 <div class="marimo-islands" data-fragment="year-in-numbers-charts.islands.html"></div>
 
