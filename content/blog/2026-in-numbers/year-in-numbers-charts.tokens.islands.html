@@ -1,0 +1,36 @@
+<div class="marimo-islands-host marimo-islands-part">
+<p class="marimo-islands-status">Loading the interactive widget. It runs Python in your browser, so the first one can take a little while...</p>
+<script>
+(function () {
+  var script = document.currentScript;
+  var host = script && script.closest(".marimo-islands-host");
+  if (!host) return;
+  function rendered() {
+    // The islands runtime swaps each stub's <marimo-cell-output> for a
+    // rendered ".output" block once Pyodide has run the cell.
+    var outputs = host.querySelectorAll("marimo-island .output");
+    for (var i = 0; i < outputs.length; i++) {
+      if (outputs[i].children.length > 0) return true;
+    }
+    return false;
+  }
+  function settle() {
+    if (!rendered()) return;
+    var status = host.querySelector(".marimo-islands-status");
+    if (status) status.remove();
+    clearInterval(timer);
+  }
+  var timer = setInterval(settle, 300);
+  settle();
+})();
+</script>
+<marimo-island
+    data-app-id="main"
+    data-cell-id="Kclp"
+    data-reactive="true"
+>
+    <marimo-cell-output>
+    </marimo-cell-output>
+    <marimo-cell-code hidden>%23%20(provider%2C%20billions%20of%20tokens%2C%20hover%20detail)%0Atokens_by_provider%20%3D%20%5B%0A%20%20%20%20(%0A%20%20%20%20%20%20%20%20%22Z.ai%20(Jun-Dec%20billing)%22%2C%0A%20%20%20%20%20%20%20%2029.10%2C%0A%20%20%20%20%20%20%20%20%22Z.ai%20billing%20exports%2C%20June%201%20to%20December%2021%22%2C%0A%20%20%20%20)%2C%0A%20%20%20%20(%22Ollama%20(mostly%20GB10)%22%2C%202.89%2C%20%22Local%20logs%22)%2C%0A%20%20%20%20(%22Anthropic%20%2F%20Claude%22%2C%202.00%2C%20%22Claude%20Code%20and%20OpenCode%20logs%22)%2C%0A%20%20%20%20(%22inkling%20(GB10%20local)%22%2C%201.44%2C%20%22OpenCode%20logs%20on%20the%20GB10%22)%2C%0A%20%20%20%20(%22Copilot%20%26%20OpenCode%20free%22%2C%201.11%2C%20%22GitHub%20Copilot%20and%20OpenCode%20free%20models%22)%2C%0A%20%20%20%20(%22OpenAI%20%2F%20Codex%22%2C%200.50%2C%20%22Codex%20and%20OpenCode%20logs%22)%2C%0A%20%20%20%20(%22OpenRouter%22%2C%200.14%2C%20%22OpenRouter%202026%20activity%20dashboard%22)%2C%0A%20%20%20%20(%22Google%20%26%20other%22%2C%200.06%2C%20%22OpenCode%20Google%20models%2C%20Cursor%2C%20and%20others%22)%2C%0A%5D%0A%0Adef%20build_tokens()%3A%0A%20%20%20%20rows%20%3D%20list(reversed(tokens_by_provider))%0A%20%20%20%20fig%20%3D%20go.Figure(%0A%20%20%20%20%20%20%20%20go.Bar(%0A%20%20%20%20%20%20%20%20%20%20%20%20x%3D%5Bvalue%20for%20name%2C%20value%2C%20detail%20in%20rows%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20y%3D%5Bname%20for%20name%2C%20value%2C%20detail%20in%20rows%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20orientation%3D%22h%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20marker_color%3Dcolours%5B%22posts%22%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20text%3D%5Bf%22%7Bvalue%3A.2f%7DB%22%20for%20name%2C%20value%2C%20detail%20in%20rows%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20textposition%3D%22outside%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20cliponaxis%3DFalse%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20customdata%3D%5Bdetail%20for%20name%2C%20value%2C%20detail%20in%20rows%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20hovertemplate%3D(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22%25%7By%7D%3A%20%25%7Bx%3A.2f%7D%20billion%20tokens%3Cbr%3E%25%7Bcustomdata%7D%3Cextra%3E%3C%2Fextra%3E%22%0A%20%20%20%20%20%20%20%20%20%20%20%20)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20name%3D%22Tokens%22%2C%0A%20%20%20%20%20%20%20%20)%0A%20%20%20%20)%0A%20%20%20%20fig.update_xaxes(%0A%20%20%20%20%20%20%20%20title_text%3D%22Billion%20tokens%22%2C%20range%3D%5B0%2C%2036%5D%2C%20showgrid%3DTrue%2C%20fixedrange%3DTrue%0A%20%20%20%20)%0A%20%20%20%20fig.update_yaxes(automargin%3DTrue%2C%20tickfont%3Ddict(size%3D12)%2C%20fixedrange%3DTrue)%0A%20%20%20%20styled%20%3D%20style_figure(fig%2C%20%222026%20tokens%20by%20provider%22%2C%20height%3D420%2C%20top_margin%3D80)%0A%20%20%20%20styled.update_layout(%0A%20%20%20%20%20%20%20%20hovermode%3D%22closest%22%2C%0A%20%20%20%20%20%20%20%20margin%3Ddict(l%3D8%2C%20r%3D52%2C%20t%3D80%2C%20b%3D44)%2C%0A%20%20%20%20)%0A%20%20%20%20%23%2013%20px%20keeps%20the%20one-line%20title%20inside%20the%20card%20on%20a%20375%20px%20phone.%0A%20%20%20%20styled.update_annotations(font%3Ddict(size%3D13))%0A%20%20%20%20return%20styled%0A%0Abuild_tokens()</marimo-cell-code>
+</marimo-island>
+</div>

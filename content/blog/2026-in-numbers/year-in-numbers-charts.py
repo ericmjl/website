@@ -9,7 +9,8 @@
 
 Every figure here comes from the verified counts in the post: blog posts and
 public GitHub contributions by month, Orangetheory classes booked by month,
-audiobooks bought on Libro.fm, and the dated trips, teaching sessions, talks,
+audiobooks bought on Libro.fm, tokens used by provider,
+and the dated trips, teaching sessions, talks,
 and panel across the year. Counts run from January 1 to December 17, 2026,
 except gym bookings, which run through December 16. The ski trip on
 December 23 to 26 is still ahead.
@@ -239,6 +240,7 @@ def headline_cards(mo):
         headline_card("9", "Conferences", "8 teaching sessions, 4 talks"),
         headline_card("13", "Audiobooks bought", "On Libro.fm"),
         headline_card("47", "Gym classes booked", "About 43 to 45 attended"),
+        headline_card("37.2B+", "Tokens", "A lower bound"),
     ]
     mo.Html(
         "<style>"
@@ -246,6 +248,7 @@ def headline_cards(mo):
         "gap:12px;margin:8px 0;}"
         "@media (min-width:640px){.yin-cards{"
         "grid-template-columns:repeat(3,minmax(0,1fr));}}"
+        ".yin-cards>div:last-child{grid-column:1/-1;}"
         "</style>"
         '<div class="yin-cards">' + "".join(cards) + "</div>"
     )
@@ -565,6 +568,59 @@ def gym_chart(colours, go, gym_booked_by_month, months, style_figure):
         return style_figure(fig, ("Orangetheory classes", "by month"))
 
     build_gym()
+    return
+
+
+@app.cell(hide_code=True)
+def tokens_chart(colours, go, style_figure):
+    # (provider, billions of tokens, hover detail)
+    tokens_by_provider = [
+        (
+            "Z.ai (Jun-Dec billing)",
+            29.10,
+            "Z.ai billing exports, June 1 to December 21",
+        ),
+        ("Ollama (mostly GB10)", 2.89, "Local logs"),
+        ("Anthropic / Claude", 2.00, "Claude Code and OpenCode logs"),
+        ("inkling (GB10 local)", 1.44, "OpenCode logs on the GB10"),
+        ("Copilot & OpenCode free", 1.11, "GitHub Copilot and OpenCode free models"),
+        ("OpenAI / Codex", 0.50, "Codex and OpenCode logs"),
+        ("OpenRouter", 0.14, "OpenRouter 2026 activity dashboard"),
+        ("Google & other", 0.06, "OpenCode Google models, Cursor, and others"),
+    ]
+
+    def build_tokens():
+        rows = list(reversed(tokens_by_provider))
+        fig = go.Figure(
+            go.Bar(
+                x=[value for name, value, detail in rows],
+                y=[name for name, value, detail in rows],
+                orientation="h",
+                marker_color=colours["posts"],
+                text=[f"{value:.2f}B" for name, value, detail in rows],
+                textposition="outside",
+                cliponaxis=False,
+                customdata=[detail for name, value, detail in rows],
+                hovertemplate=(
+                    "%{y}: %{x:.2f} billion tokens<br>%{customdata}<extra></extra>"
+                ),
+                name="Tokens",
+            )
+        )
+        fig.update_xaxes(
+            title_text="Billion tokens", range=[0, 36], showgrid=True, fixedrange=True
+        )
+        fig.update_yaxes(automargin=True, tickfont=dict(size=12), fixedrange=True)
+        styled = style_figure(fig, "2026 tokens by provider", height=420, top_margin=80)
+        styled.update_layout(
+            hovermode="closest",
+            margin=dict(l=8, r=52, t=80, b=44),
+        )
+        # 13 px keeps the one-line title inside the card on a 375 px phone.
+        styled.update_annotations(font=dict(size=13))
+        return styled
+
+    build_tokens()
     return
 
 
