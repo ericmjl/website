@@ -63,11 +63,11 @@ All in, I made 7,932 public contributions on GitHub across 331 days. I created 4
 
 ## Tokens
 
-All of those side projects and background agents used tokens, so I wanted to know how many I used across the whole year. Adding up Z.ai's billing exports for June 1 to December 21, OpenRouter's 2026 activity dashboard, and my local logs for Ollama, Claude Code, Codex, OpenCode, and local models (counting each session only once), I get at least 37.2 billion tokens in 2026.
+All of those side projects and background agents used tokens, so I wanted to know how many I used across the whole year. Adding up Z.ai's billing exports for June 1 to December 21, OpenRouter's 2026 activity dashboard, and my local logs for Ollama, Claude Code, Codex, OpenCode, and local models (counting each session only once), I get at least 57.7 billion tokens in 2026. That total also includes my Cursor and Grok Bot usage exports.
 
 <div class="marimo-islands" data-fragment="year-in-numbers-charts.tokens.islands.html"></div>
 
-Z.ai accounts for 29.10 billion of those tokens, and 27.13 billion of that is prompt cache reads, which are the parts of earlier prompts that the model reads again from its cache. The 37.2 billion is a lower bound, because Z.ai's billing exports only go back to June, and the ChatGPT and Claude web and desktop apps don't keep token counts that I could include.
+Z.ai accounts for 29.10 billion of those tokens, and 27.13 billion of that is prompt cache reads, which are the parts of earlier prompts that the model reads again from its cache. The 57.7 billion is a lower bound, because Z.ai's billing exports only go back to June, and the ChatGPT and Claude web and desktop apps don't keep token counts that I could include.
 
 In my local logs, the projects with the most tokens were the knowledge-graph and autolearn automation on my GB10, Learn Anything (including Sage), and Boss AI in my personal knowledge vault. I also spent tokens on [`canvas-chat`](https://github.com/ericmjl/canvas-chat), this website, and smaller projects like math games for my kids and shortmail.
 
