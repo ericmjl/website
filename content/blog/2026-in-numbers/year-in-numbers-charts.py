@@ -240,7 +240,7 @@ def headline_cards(mo):
         headline_card("9", "Conferences", "8 teaching sessions, 4 talks"),
         headline_card("13", "Audiobooks bought", "On Libro.fm"),
         headline_card("47", "Gym classes booked", "About 43 to 45 attended"),
-        headline_card("37.2B+", "Tokens", "A lower bound"),
+        headline_card("57.7B+", "Tokens", "A lower bound"),
     ]
     mo.Html(
         "<style>"
@@ -580,13 +580,23 @@ def tokens_chart(colours, go, style_figure):
             29.10,
             "Z.ai billing exports, June 1 to December 21",
         ),
+        (
+            "Cursor",
+            11.36,
+            "Cursor usage exports, January 1 to December 23",
+        ),
+        (
+            "Grok Bot",
+            9.12,
+            "Grok Bot usage exports, September to December 23",
+        ),
         ("Ollama (mostly GB10)", 2.89, "Local logs"),
         ("Anthropic / Claude", 2.00, "Claude Code and OpenCode logs"),
         ("inkling (GB10 local)", 1.44, "OpenCode logs on the GB10"),
         ("Copilot & OpenCode free", 1.11, "GitHub Copilot and OpenCode free models"),
         ("OpenAI / Codex", 0.50, "Codex and OpenCode logs"),
         ("OpenRouter", 0.14, "OpenRouter 2026 activity dashboard"),
-        ("Google & other", 0.06, "OpenCode Google models, Cursor, and others"),
+        ("Google & other", 0.05, "OpenCode Google models and others"),
     ]
 
     def build_tokens():
