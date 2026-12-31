@@ -1,0 +1,58 @@
+title: How to compare AI-generated options with a contact sheet
+---
+author: Eric J. Ma
+---
+body:
+
+I wanted to record something that I did for the [Learn Anything retreat](https://ericmjl.github.io/blog/2026/8/30/learning-how-to-learn-anything-together-in-the-age-of-ai/). This is one of those how to work with AI pieces, so maybe this goes in the [Data Science Bootstrap Notes](https://ericmjl.github.io/data-science-bootstrap-notes/) too.
+
+When it comes to thinking about options and evaluating them, whether I'm building something, making a presentation, and so on, what I found really helpful was a family of prompting that people have been doing. It's not particularly novel. You get multiple models to do exactly the same task, and then you look at the outputs.
+
+## Four welcome packets from four models
+
+I did this for the Learn Anything retreat, where I used [Astra](https://openai.com/index/gpt-6-astra/), [Opus](https://www.anthropic.com/claude/opus), [Kimi](https://www.kimi.ai/), and [MiniMax](https://www.minimax.io/). As an aside, I think I might bump my [Ollama](https://ollama.com/) subscription to 100 bucks a month for this, just because I'm seeing competitive results with Kimi and the likes.
+
+For the Learn Anything retreat, I wanted to produce a welcome packet. So I went ahead and said to four models, each make me a welcome packet, and use all the context from the meeting minutes, transcripts, and so on that we've all had, and just go and make it. The four models produced four options, one each, their best option. And then I started critiquing.
+
+## A contact sheet for critiquing
+
+What was really a hassle was the interface for critiquing. I didn't want to flip through PDFs. What I came to realize was that I could ask for a [contact sheet](https://en.wikipedia.org/wiki/Contact_sheet). A contact sheet is the right interface, and a digital contact sheet is cool. In it, the options are columns, and the rows are categories of things in the options that I wanted to compare side by side. So I asked [Grok Bot](https://x.ai/bot) to create for me a contact sheet that would also allow me to give feedback.
+
+Now I have this interface where I can very quickly flip through, look through, and leave comments, and so on. I can quickly click around, read, and check, and note that I like this one the best, and so on. I don't have to leave comments on everything. I left multiple comments, and I still chose some of the options. I was generally going for what I like and what I don't like. I can only know what I like and don't like when I have this contrast available in front of me. And even then, sometimes I'll just pick and choose some elements from one option or another. There's one example where I wasn't sure I really wanted that element, so I just didn't commit to keeping it or not.
+
+As I scrolled down the contact sheet, I started figuring out that this virtual contact sheet is a really good way to quickly flip through multiple options, especially when your options are columns and your rows are categories of things in your options that you want to compare side by side.
+
+I wanted to offer that as a technique that you can use when you're driving AI agents.
+
+## Getting variety from a single model
+
+Another related technique, by the way, is this. I drove four models. But if you only have access to one model, what you can do is have your main agent produce four different types of style prompts that you use to drive individual agents of the same model, each with a fresh context, with no memory or history. The agent produces a standardized prompt, but varies little parts of it, so that it can be sent off to n bots, where n is the number of fresh agents, all using a single model. Each bot produces up to four options, so you get up to 4n options, though sometimes you don't have enough tokens and not every bot finishes all of its options. Then you just let that variety help refine what your tastes are really all about.
+
+This is something that's useful in the situation where you're trying to iteratively figure out what you want, but you don't exactly know what you want, and so you want multiple options to pick from, so you can really refine your taste.
+
+## A review subagent with a persona and an audience
+
+And of course, the other technique that I highly recommend is a subagent with a fresh prompt, fresh memory, and everything, that's used to do a review. You have to tell the agent that you want the review agent to take on a certain persona, a certain angle, a certain slice. You have to know what your audience is for the thing that you're trying to produce. And if you can produce that context, you can have near certainty that the thing that you're producing will be very highly acceptable by the second round of iteration that you do.
+
+I highly recommend this method.
+---
+pub_date: 2027-01-04
+---
+twitter_handle: ericmjl
+---
+summary:
+
+In this post, I share how I compare AI-generated options by having four different models tackle the same task, then critiquing their outputs side by side. I found that a contact sheet, with options as columns and comparison categories as rows, makes reviewing much easier than flipping through PDFs. I also cover a technique for generating variety from a single model using varied style prompts and fresh contexts, plus using a persona-driven review subagent. How do you refine your own tastes when you don't quite know what you want yet?
+---
+tags:
+
+ai
+prompting
+llms
+agents
+critique
+workflows
+design
+options
+comparison
+taste
