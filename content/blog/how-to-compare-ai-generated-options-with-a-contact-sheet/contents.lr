@@ -48,13 +48,13 @@ Before I saw the final packet, a separate Astra review checked it against each o
 
 ## Getting variety from a single model
 
-Another related technique, by the way, is this. I drove four models. But if you only have access to one model, what you can do is have your main agent produce four different types of style prompts that you use to drive individual agents of the same model, each with a fresh context, with no memory or history. The agent produces a standardized prompt, but varies little parts of it, so that it can be sent off to n bots, where n is the number of fresh agents, all using a single model. Each bot produces up to four options, so you get up to 4n options, though sometimes you don't have enough tokens and not every bot finishes all of its options. Then you just let that variety help refine what your tastes are really all about.
+I drove four models. But if you only have access to one model, what you can do is have your main agent produce four different types of style prompts that you use to drive individual agents of the same model, each with a fresh context, with no memory or history. The agent produces a standardized prompt, but varies little parts of it, so that it can be sent off to n bots, where n is the number of fresh agents, all using a single model. Each bot produces up to four options, so you get up to 4n options, though sometimes you don't have enough tokens and not every bot finishes all of its options. Then you just let that variety help refine what your tastes are really all about.
 
 This is something that's useful in the situation where you're trying to iteratively figure out what you want, but you don't exactly know what you want, and so you want multiple options to pick from, so you can really refine your taste.
 
 ## A review subagent with a persona and an audience
 
-And of course, the other technique that I highly recommend is a subagent with a fresh prompt, fresh memory, and everything, that's used to do a review. You have to tell the agent that you want the review agent to take on a certain persona, a certain angle, a certain slice. You have to know what your audience is for the thing that you're trying to produce. And if you can produce that context, you can have near certainty that the thing that you're producing will be very highly acceptable by the second round of iteration that you do.
+The other technique that I highly recommend is a subagent with a fresh prompt and fresh memory, that's used to do a review. You have to tell the agent that you want the review agent to take on a certain persona, a certain angle, a certain slice. You have to know what your audience is for the thing that you're trying to produce. And if you can produce that context, you can have near certainty that the thing that you're producing will be very highly acceptable by the second round of iteration that you do.
 
 For example, I created a skill for checking my writing, in which a tough writing professor makes sure every word carries weight and flags any filler and fluff.
 ---
