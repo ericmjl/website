@@ -57,6 +57,8 @@ This is something that's useful in the situation where you're trying to iterativ
 The other technique that I highly recommend is a subagent with a fresh prompt and fresh memory, that's used to do a review. You have to tell the agent that you want the review agent to take on a certain persona, a certain angle, a certain slice. You have to know what your audience is for the thing that you're trying to produce. And if you can produce that context, you can have near certainty that the thing that you're producing will be very highly acceptable by the second round of iteration that you do.
 
 For example, I created [a skill for checking my writing](https://github.com/ericmjl/skills/tree/main/skills/tough-writing-professor), in which a tough writing professor makes sure every word carries weight and flags any filler and fluff.
+
+So that's how all three techniques get me a lot of iteration out of AI models. Give several models the same task, or give fresh agents of one model slightly different prompts. Put those options side by side on a contact sheet, comment on what you like and don't like, and feed those comments into the next round. Then hand the result to a review subagent with fresh memory, a specific persona, and a clear picture of your audience. Take the next thing you're making, ask for four versions, and find out what your taste is!
 ---
 pub_date: 2027-01-04
 ---
