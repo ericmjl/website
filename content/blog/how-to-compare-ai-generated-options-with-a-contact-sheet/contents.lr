@@ -10,19 +10,41 @@ When it comes to thinking about options and evaluating them, whether I'm buildin
 
 ## Four welcome packets from four models
 
-I did this for the Learn Anything retreat, where I used [Astra](https://openai.com/index/gpt-6-astra/), [Opus](https://www.anthropic.com/claude/opus), [Kimi](https://www.kimi.ai/), and [MiniMax](https://www.minimax.io/). As an aside, I think I might bump my [Ollama](https://ollama.com/) subscription to 100 bucks a month for this, just because I'm seeing competitive results with Kimi and the likes.
+For the Learn Anything retreat, I wanted to produce a welcome packet. It had to be a personalized welcome packet for an attendee, readable on a phone, on a laptop, and in print, and I was okay with optimizing for print. I wanted it to look amazing and to be a helpful packet for the retreat attendees.
 
-For the Learn Anything retreat, I wanted to produce a welcome packet. So I went ahead and said to four models, each make me a welcome packet, and use all the context from the meeting minutes, transcripts, and so on that we've all had, and just go and make it. The four models produced four options, one each, their best option. And then I started critiquing.
+So I went ahead and said to four models, each make me a welcome packet, and use all the context from the meeting minutes, transcripts, and so on that we've all had, and just go and make it. The four models were [Opus](https://www.anthropic.com/claude/opus), [Astra](https://openai.com/index/gpt-6-astra/), [DeepSeek](https://www.deepseek.com/), and [Kimi K3](https://www.kimi.ai/). I ran the open models through my [Ollama](https://ollama.com/pricing) subscription, because Ollama has zero data retention. I had the models anonymized, so that I could judge the outputs on merit and taste only. The four models produced four options, one each, their best option. And then I started critiquing.
 
 ## A contact sheet for critiquing
 
-What was really a hassle was the interface for critiquing. I didn't want to flip through PDFs. What I came to realize was that I could ask for a [contact sheet](https://en.wikipedia.org/wiki/Contact_sheet). A contact sheet is the right interface, and a digital contact sheet is cool. In it, the options are columns, and the rows are categories of things in the options that I wanted to compare side by side. So I asked [Grok Bot](https://x.ai/bot) to create for me a contact sheet that would also allow me to give feedback.
+When it came to critiquing and reviewing the multiple options, I didn't want to flip through individual PDFs, because that makes it hard to compare them visually side by side, and that visual comparison was really important. That's what led me to realize that I could ask for a [contact sheet](https://en.wikipedia.org/wiki/Contact_sheet). Seeing every option at once let me spot the differences in seconds, which is exactly what photographers used contact sheets for. In it, the options are columns, and the rows are categories of things in the options that I wanted to compare side by side. So I asked [Grok Bot](https://x.ai/bot) to create for me a contact sheet that would also allow me to give feedback.
+
+I realized that I actually liked components of each option, so I wanted the PDFs broken down into a grid. I needed a sheet that just lets me view all of them together, because I thought this was going to help me make a better decision. In particular, I wanted to make sure that I could pick and choose components. It wasn't that I wanted to mix and match designs. I wanted to comment on what I liked about each, and then use that as a way of generating a second set of options.
 
 Now I have this interface where I can very quickly flip through, look through, and leave comments, and so on. I can quickly click around, read, and check, and note that I like this one the best, and so on. I don't have to leave comments on everything. I left multiple comments, and I still chose some of the options. I was generally going for what I like and what I don't like. I can only know what I like and don't like when I have this contrast available in front of me. And even then, sometimes I'll just pick and choose some elements from one option or another. There's one example where I wasn't sure I really wanted that element, so I just didn't commit to keeping it or not.
 
 As I scrolled down the contact sheet, I started figuring out that this virtual contact sheet is a really good way to quickly flip through multiple options, especially when your options are columns and your rows are categories of things in your options that you want to compare side by side.
 
 I wanted to offer that as a technique that you can use when you're driving AI agents.
+
+## What I liked in round one
+
+On the contact sheet, I commented row by row. For the cover, I really liked one design, and I asked for an exponential curve instead of two lines. For the welcome letter, one packet was the best, with the header and footer in place, and I also liked its emphasis on the person's name. For the week at a glance, I definitely liked the one row table at the beginning of one packet, and its fonts looked nice. For the reflection pages, one format was the best, while the Friday reflection wasn't needed at all. For the books, I noted that it isn't just two books. We have all the books, so we should have a book list with book covers and a short blurb on why we included them.
+
+Overall, one packet was my favorite by a clear margin. When I asked which model made which, it turned out that my favorite overall was Opus, Astra wrote the best letter, and Kimi had the week table and reflection format that I liked.
+
+## Round two: judging content more than formatting
+
+Taking into account the Astra feedback and my feedback, I wanted the new runs to still be four options, one per model, each an improved version. This time round, I was going to assess more closely on content than formatting.
+
+On the cover, they were all looking good on the first page, so I liked one packet the most because its curve goes up the most. Another packet looked sigmoidal and was plateauing, so that was no good. For the welcome letter, I loved the verbiage in one packet. In general it was the best prose, and it sounded the least like AI. For the week at a glance, I liked the packet where each block has its header and breakdown, which would make it really clear what each section is about. It was nice and detailed, and well organized.
+
+I also picked and chose across packets. For the Thursday teach prep, I liked the formatting of one packet, but I liked the structure in two others, with prompts like my ten minutes tomorrow I'll open with, the one idea, and my example I'll end with. For the book list, I was definitely thrilled about the personalization to the individual in one packet, and I liked the layout of the books in another. And there was one set of pages that I was still a little ambivalent about, so I put a pin on it, not deciding, and not committing to delete or keep.
+
+When I asked which model did what, round two turned out to be Opus, Astra, DeepSeek, and Kimi K3 again. Opus won both rounds, and it also wrote the prose that I said sounds least like AI. So I chose Opus for the final build, and I wanted to see the PDF, the website rendered on mobile, and the website rendered on desktop, all in the browser.
+
+## Checking the final version against my notes
+
+Before I saw the final packet, a separate Astra review checked it against each of my notes, and anything that failed would go back to Opus for one round of fixes. It passed 10 of 11 items. The web version started out as one long scrolling thing, and I didn't like that design, because it should be really formatted like a website. After another try, it became a multi-page site.
 
 ## Getting variety from a single model
 
