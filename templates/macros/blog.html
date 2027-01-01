@@ -1,6 +1,16 @@
 {% macro render_meta_tags(post) %}
 <meta property="og:title" content="{{ post.title }}">
-<meta property='og:url' content='http://ericmjl.github.io/blog/{{ post.path }}' />
+<meta property='og:url' content='{{ post|url(external=true) }}' />
+{% set img = post.attachments.get("logo.webp") %}
+{% if img %}
+<meta property="og:image" content="{{ img|url(external=true) }}">
+<meta property="og:image:alt" content="{{ post.banner_alt or post.title }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ img|url(external=true) }}">
+<meta name="twitter:image:alt" content="{{ post.banner_alt or post.title }}">
+{% else %}
+<meta name="twitter:card" content="summary">
+{% endif %}
 {% endmacro %}
 
 {% macro render_blog_header(post, from_index=false) %}
@@ -46,7 +56,7 @@
 
     {% if post.attachments.get("logo.webp") %}
     {% set img = post.attachments.get("logo.webp") %}
-    <img src="{{ img|url }}" class="banner-image" >
+    <img src="{{ img|url }}" class="banner-image" alt="{{ post.banner_alt or post.title }}" >
     {% endif %}
 
     <!-- NOTE: I am keeping this here just for preview purposes.
@@ -54,7 +64,7 @@
      Pre-commit hooks will ensure that the png logo is converted to webp.-->
     {% if post.attachments.get("logo.png") %}
     {% set img = post.attachments.get("logo.png") %}
-    <img src="{{ img|url }}" class="banner-image" >
+    <img src="{{ img|url }}" class="banner-image" alt="{{ post.banner_alt or post.title }}" >
     {% endif %}
 
     {% if post.summary %}
@@ -219,7 +229,7 @@
       {% if post.attachments.get("logo.webp") %}
       {% set img = post.attachments.get("logo.webp") %}
       <a href="{{ post|url }}" style="text-decoration: none;">
-        <img src="{{ img|url }}" class="banner-image" >
+        <img src="{{ img|url }}" class="banner-image" alt="{{ post.banner_alt or post.title }}" >
       </a>
       {% endif %}
 
@@ -228,7 +238,7 @@
       Pre-commit hooks will ensure that the png logo is converted to webp.-->
       {% if post.attachments.get("logo.png") %}
       {% set img = post.attachments.get("logo.png") %}
-      <img src="{{ img|url }}" class="banner-image" >
+      <img src="{{ img|url }}" class="banner-image" alt="{{ post.banner_alt or post.title }}" >
       {% endif %}
 
 
