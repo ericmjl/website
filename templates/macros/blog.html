@@ -1,5 +1,6 @@
 {% macro render_meta_tags(post) %}
 <meta property="og:title" content="{{ post.title }}">
+<meta name="twitter:title" content="{{ post.title }}">
 <meta property='og:url' content='{{ post|url(external=true) }}' />
 {% set img = post.attachments.get("logo.webp") %}
 {% if img %}
