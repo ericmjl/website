@@ -12,7 +12,7 @@ When it comes to thinking about options and evaluating them, whether I'm buildin
 
 For the Learn Anything retreat, I wanted to produce a welcome packet. It had to be a personalized welcome packet for an attendee, readable on a phone, on a laptop, and in print, and I was okay with optimizing for print. I wanted it to look amazing and to be a helpful packet for the retreat attendees.
 
-So I went ahead and said to four models, each make me a welcome packet, and use all the context from the meeting minutes, transcripts, and so on that we've all had, and just go and make it. The four models were [Opus](https://www.anthropic.com/claude/opus), [Astra](https://openai.com/index/gpt-6-astra/), [DeepSeek](https://www.deepseek.com/), and [Kimi K3](https://www.kimi.ai/). I ran the open models through my [Ollama](https://ollama.com/pricing) subscription, because Ollama has zero data retention. I had the models anonymized, so that I could judge the outputs on merit and taste only. The four models produced four options, one each, their best option.
+So I went ahead and said to four models, each make me a welcome packet, and use all the context from the meeting minutes, transcripts, and so on that we've all had, and just go and make it. The four models were [Opus](https://www.anthropic.com/claude/opus), [Astra](https://openai.com/index/gpt-6-astra/), [DeepSeek](https://www.deepseek.com/), and [Kimi K3](https://www.kimi.ai/). I ran DeepSeek and Kimi K3 through my [Ollama](https://ollama.com/pricing) subscription, because Ollama has zero data retention. I had the models anonymized, so that I could judge the outputs on merit and taste only. The four models produced four options, one each, their best option.
 
 ## A contact sheet for critiquing
 
@@ -58,7 +58,7 @@ The other technique that I highly recommend is a subagent with a fresh prompt an
 
 For example, I created [a skill for checking my writing](https://github.com/ericmjl/skills/tree/main/skills/tough-writing-professor), in which a tough writing professor makes sure every word carries weight and flags any filler and fluff.
 
-So that's how all three techniques get me a lot of iteration out of AI models. Give several models the same task, or give fresh agents of one model slightly different prompts. Put those options side by side on a contact sheet, comment on what you like and don't like, and feed those comments into the next round. Then hand the result to a review subagent with fresh memory, a specific persona, and a clear picture of your audience. Take the next thing you're making, ask for four versions, and find out what your taste is!
+So that's how these three techniques get me a lot of iteration out of AI models. Give several models the same task, or give fresh agents of one model slightly different prompts. Put those options side by side on a contact sheet, comment on what you like and don't like, and feed those comments into the next round. Then hand the result to a review subagent with fresh memory, a specific persona, and a clear picture of your audience. Take the next thing you're making, ask for four versions, and find out what your taste is!
 ---
 pub_date: 2027-01-04
 ---
