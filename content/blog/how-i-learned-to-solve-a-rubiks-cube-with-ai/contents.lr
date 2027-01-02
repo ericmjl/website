@@ -1,0 +1,125 @@
+title: How I learned to solve a Rubik's Cube with AI
+---
+author: Eric J. Ma
+---
+body:
+
+## 1. I asked for a general method
+
+My kids picked up a few Rubik's Cubes that I had gotten as swag and wanted to learn how to solve them. So I figured I'd learn how to solve a Rubik's Cube too. And of course, as with many things, I ended up learning how to do it myself and kind of forgot to teach my kids...
+
+The way I went about learning was to ask AI to teach me. I asked [ChatGPT](https://chatgpt.com/) (with OpenAI's [Astra](https://openai.com/index/gpt-6-astra/) model) for a method, one that could let me solve _any_ Rubik's Cube reliably. I can't remember exactly what I asked for, but I got back a PDF with the general steps, and I used that PDF as my cheat sheet.
+
+Here's the PDF that I got back:
+
+<a href="./3x3-cube-colour-duplex.pdf" target="_blank" rel="noopener"><img src="./3x3-cube-colour-duplex-page1.webp" alt="First page of my 3 by 3 Rubik's Cube cheat sheet, titled Your 3 by 3 cheat sheet, showing how to build a daisy, match each petal and flip it down, and insert the four white corners."></a>
+
+Here are the steps I learned in brief, which will make referencing them later a bit easier:
+
+1. Make a daisy on top.
+2. Convert it into a white cross on the bottom.
+3. Place white corners in the right place.
+4. Do left/right insertions to complete bottom two rows.
+5. Make a yellow cross on top.
+6. Match the top edges with the face cubes.
+7. Place the four yellow corners in the right positions.
+8. Face the yellow corners up.
+
+## 2. Getting stuck showed me what I didn't understand
+
+One thing that I thought was really cool about using AI to teach me how to solve a Rubik's Cube was how much feedback I got, and how immediately I got it.
+
+To start, the cheat sheet is pretty formulaic. It also involved a bit of vocabulary that I didn't really understand. For example, the exact definition of an "edge" piece on a Rubik's cube wasn't entirely clear to me, and I remember asking Astra for its definition (and other basic terms) multiple times in chat, sometimes involving photos of me pointing to pieces on the cube.
+
+At other times, I would run through the playbook on the cheat sheet only to have my gut tell me that I messed up something. Under those circumstances, I would at first ask AI for a "recovery" step custom to the situation. But after encountering this multiple times, I soon realized that I could instead just recover from an earlier step as long as I could recognize how to get there, such as the daisy or the white cross.
+
+As it turns out, this process of troubleshooting where I was and recovering from there was where the most amount of learning took place!
+
+The illusion of fluency with AI is that you _think_ you know what you're learning because what AI gives you makes a ton of sense. This is a really bad trap to get caught in. AI gives you the answer, you read through it, it all makes sense to you, and you remember none of it.
+
+Where you really learn is when you have to troubleshoot. You've got an objective and somehow aren't finding your way to it, and one of the first things you need is a way to verify that you're on track.
+
+## 3. I asked for principles and ways to check my work
+
+Whenever I messed something up on the cube, or couldn't tell whether I was on track, I'd go back to ChatGPT for clarification. It had a very strong tendency to tell me exactly what steps to do next.
+
+So I nudged it in a different direction. I didn't want it to tell me what to do. I think the way I phrased it was that I wanted the principles by which I know I have done the thing correctly, and in response it gave me ways to verify my work.
+
+At the end of each step above, I had visual ways to check that I had done things correctly and hadn't messed up:
+
+| Step | How to check it |
+|---|---|
+| Daisy | you see a daisy on top. |
+| White cross | you see a white cross on the bottom, and you see the bottom edge matched to each face. |
+| White corners | are in the right spot, and the entire bottom row on the side faces is solved, with an inverted T formed by the face and bottom row colors. |
+| Side insertions | you see the bottom row solved. |
+| Yellow cross | you see it on the top |
+| Top edges | are matched to their face pieces. |
+| Yellow corners | are placed correctly between the correct faces. |
+| Finishing | all yellow faces up, and it's one twist left to solving correctly. |
+
+## 4. The real learning came from drilling
+
+The steps on my cheat sheet were written as sequences of moves, like right up, right down, or turning the front face clockwise or counterclockwise. At first, I just copied the moves from my cheat sheet formulaically.
+
+Then I started challenging myself to do at least the first few steps from memory. This is where a lot of the magic happened. Doing the steps from memory was a form of [recall](https://en.wikipedia.org/wiki/Testing_effect), which is extremely important because it let the steps really assemble in my head. Turns out good memory is critical in learning new things.
+
+The more times I went through each of those steps, the more familiar I got with them. This was especially true when I learned how to recover to an earlier step. Looking back, all of that practice with the Rubik's Cube was drilling, a principle espoused in the book, [Ultralearning](https://www.scotthyoung.com/blog/ultralearning/).
+
+**That sounds obvious, but that's why we have drills!**
+
+I had the same experience when I was learning to play the piano as a kid. There were scales, chords, arpeggios, and all sorts of other drills. Playing major versus minor chords or scales, for example, helped me get familiar with the differences between them.
+
+I think those drills help if you don't do them blindly and instead pay attention to what exactly each drill is trying to get you to do. I noticed the same thing with the cube: I found myself trying to reason through why I would do a counterclockwise turn at one step and a clockwise turn at another. Why is it that when I do a left insertion, I have to turn the top row to the right first?
+
+I also started paying very close attention to the sequence of moves and trying to reason spatially about what was happening. This is step-by-step mechanistic reasoning, called such because you're going through each step and trying to figure out exactly what is going on. It helps you build a solid mental picture of what you're trying to accomplish.
+
+## 5. I learned by solving the cube itself
+
+Over the past day or two, I made about 30 to 40 attempts, and about 13 of them were successful solves. Whenever I messed up and had to restart or recover, whether from the beginning or from the middle, I counted that as a new attempt.
+
+All of those attempts were practice on the cube itself. Having the right drills is unreasonably effective when you're learning something. It also mattered that my practice was very direct: I was learning to solve the cube by solving the cube.
+
+Practicing this way connects to a few of the principles in *Ultralearning* by [Scott Young](https://www.scotthyoung.com/):
+
+- **Directness:** I practiced on the cube itself.
+- **Drill:** I repeated the steps over and over.
+- **Retrieval:** I tried to do the steps from memory.
+
+At first, when something went wrong, I relied on ChatGPT to tell me exactly how to recover. As I did more and more drills, I started seeing patterns in where I was stuck. I could start recognizing when I needed the white cross, and once I learned to recover from there, I started learning how to recover from the later steps.
+
+## 6. AI was always available as a tutor
+
+So what did AI do for me while I was learning to solve the Rubik's Cube?
+
+To start, it was **always available**. I don't have access to experts 24/7. I do, however, have access at any time of the day to AI, which is ultimately much more well-read than I am on established topics.
+
+Additionally, it was **tailoring to what I needed**. When I made my best attempt to clearly describe what was going wrong, it adjusted its explanation to the specific situation that I was seeing while still obeying my instructions to stick to the principles. (There is an element of trust here; I'm trusting AI to know the principles better than I would, obviously, since I am a complete beginner at Rubik's cubes.)
+
+Moreover, it was an **infinitely patient coach**. In the chat transcript that I have with Astra, there are moments when I engaged in rapid fire back-and-forth to double-check my understanding. Early on, my rapid fire engagement was mostly checking definitions, to make sure I understood the cheat sheet.
+
+But there were also things that I had to do myself. **Repetition on my own part was particularly important!** Having a problem to solve forced me to think through the full process, and I got immediate feedback whenever I could sense that something was off. Doing it multiple times over and over was what helped make it stick.
+
+If there's something new that you want to learn, try asking AI for a general method. When you get stuck, ask AI for the principles that tell you whether you've done a step correctly. Then repeat those steps yourself from memory, over and over!
+
+---
+pub_date: 2027-01-11
+---
+twitter_handle: ericmjl
+---
+summary:
+
+In this post, I share how I learned to solve a Rubik's Cube with AI. I asked ChatGPT for a general method, and getting stuck showed me what I didn't understand. I asked for principles and ways to check my work, then drilled the steps from memory, the way I practiced scales and chords on the piano as a kid. What could you learn by asking AI for a method and then practicing it yourself?
+---
+tags:
+
+rubiks cube
+ai tutoring
+active recall
+chatgpt
+learning
+ultralearning
+troubleshooting
+drilling
+practice
+memory
