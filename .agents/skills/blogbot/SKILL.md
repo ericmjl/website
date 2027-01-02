@@ -120,6 +120,74 @@ uv run .agents/skills/blogbot/scripts/banner.py a-practical-guide-to-securing-se
 
 Run any script without arguments to see a list of available blog posts.
 
+## Reviewing Blog Posts with Eric (options-first)
+
+Use this workflow when drafting a blog post and when choosing its title,
+summary, and banner. Let Eric compare options and choose before you finalize
+each part.
+
+### Drafting
+
+- Before drafting, agree with Eric on the main points and a rough structure.
+  Then build the draft up step by step from his feedback. Full-length drafts
+  written before the points are agreed give him too much text to compare.
+- Several models can write the draft, each in its own T3 Code thread on Eric's
+  MacBook Pro. Have each model draft the post section by section, sticking to
+  the agreed points, and show the results side by side for Eric to critique.
+- Vary the length of each section according to how much Eric said about it.
+  Stay close to his own wording so that the draft sounds like him.
+- Each option must write every section independently. Do not copy passages
+  from earlier drafts verbatim into the options.
+
+### Review surface
+
+- Serve an editable HTML contact sheet over Eric's tailnet from his MacBook
+  Pro. Do not use Canvas or a local HTML file. An existing example is
+  `~/rubiks-contact-sheet/` (port 8766).
+- Run a server built with the Python standard library that saves edits,
+  comments, and picks to a separate JSON file for each page route. Use
+  localStorage as a fallback.
+- Let Eric edit the text, leave comments on each option, and pick his
+  favorites. Use a layout that spans his wide screen.
+- Add a one-click **Copy feedback** button that exports his picks and comments,
+  along with a diff of the original text against his edited text.
+
+### Titles
+
+- Offer several titles and slugs for Eric to choose from before the PR is
+  final, because he has retitled posts after the first draft.
+- For a reflective post, he has preferred "What X taught me about Y" to
+  "How I...".
+
+### Summaries
+
+- Write 4 summary options, each from a different prompt or angle. They do not
+  need to come from different models.
+- Show them anonymized on the contact sheet, labeled A to D, and hide which
+  prompt or model produced each one behind a reveal toggle.
+- Eric may pick one or combine them, for example by taking the opening line
+  from one option and the body from another.
+- Every summary, including a combined one, must start with "In this post, …",
+  use first person, be 100 words or fewer, end with a question, and contain
+  no em dashes.
+
+### Banners
+
+- Generate 4 options with FLUX.2-klein, one image per distinct prompt or
+  concept. Use the richer watercolor style from earlier in 2026 and match
+  previous banners in that style; Eric says "Watercolor is my style".
+- Check every image for visual errors before showing it to Eric, such as a
+  puzzle cube with the wrong number of squares or faces that look like puzzle
+  pieces. Regenerate any image that has such errors.
+- Show the options on the contact sheet with each prompt directly under its
+  image. Save the chosen image as `logo.webp`.
+
+### Merging
+
+- The site publishes a post as soon as its PR merges, even if its `pub_date`
+  is in the future. Make sure Eric has finished reviewing the post, title,
+  summary, and banner before merging, and merge only when he approves.
+
 ## Drafting Social Posts for Review (options-first)
 
 When the user asks to DRAFT social posts for a blog post (as distinct from
